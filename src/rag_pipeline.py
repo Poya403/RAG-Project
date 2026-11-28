@@ -1,9 +1,8 @@
-import json
-
 from src.retrieval import retrieve
 from src.generation import generate_answer
+from src.reranker import rerank
 
-def answer_question(question, db_dir, top_k=5):
+def answer_question(question, db_dir, top_k=5, rerank_top_k=2):
     # Retrieve relevant chunks
     retrieved_chunks = retrieve(
         question=question,
@@ -15,9 +14,16 @@ def answer_question(question, db_dir, top_k=5):
     if not retrieved_chunks:
         yield {
             "type": "token",
-            "content": "اطلاعات کافی در آیین‌نامه وجود ندارد."
+            "content": "اطلاعات کافی در آیین‌نامه برای پاسخ به این سؤال وجود ندارد."
         }
         return
+
+    # Rerank retrieved chunks
+    retrieved_chunks = rerank(
+        question=question,
+        retrieved_chunks=retrieved_chunks,
+        top_k=rerank_top_k
+    )
 
     # Extract retrieved texts
     sources = [

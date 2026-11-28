@@ -3,7 +3,6 @@ import chromadb
 from src.create_query_embedding import create_query_embedding
 from src.create_vector_db import COLLECTION_NAME
 
-
 def retrieve(question, db_dir, top_k=5):
     # Check top_k value
     if top_k < 1:

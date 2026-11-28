@@ -6,7 +6,7 @@ def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id):
     answer_generator = answer_question(
         question=question,
         db_dir=db_vector_dir,
-        top_k=2
+        top_k=5
     )
 
     full_answer = ""
