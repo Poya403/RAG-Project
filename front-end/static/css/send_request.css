@@ -13,7 +13,7 @@
 }
 
 .bot-message {
-    align-self: flex-start;
+    align-self: flex-end;
     text-align: right;
 
     background-color: transparent;
