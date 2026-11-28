@@ -91,6 +91,8 @@ async function loadConversation(conversationId) {
 
     // Display retrieved messages
     messages.forEach(message => {
+        const messageBox = document.createElement("div");
+        messageBox.className = "message-box";
 
         const messageElement = document.createElement("p");
 
@@ -98,12 +100,23 @@ async function loadConversation(conversationId) {
             messageElement.className = "user-message";
         } else {
             messageElement.className = "bot-message";
-            console.log("Assistant sources:", message.sources);
         }
 
         messageElement.textContent = message.content;
 
-        chatMessages.appendChild(messageElement);
+        const copyButton = document.createElement("button");
+        copyButton.className="copy-btn";
+
+        copyButton.innerHTML = `
+            <span>کپی</span>
+            <i class="fa-solid fa-copy"></i>
+        `;
+        copyButton.addEventListener("click", () => { copyMessageText(message.content);});
+
+        messageBox.appendChild(messageElement);
+        messageBox.appendChild(copyButton);
+
+        chatMessages.appendChild(messageBox);
 
         if (message.role === "assistant") {
         displaySources(message.sources);
@@ -194,6 +207,14 @@ function startNewChat() {
     chat.classList.remove("chat-started");
     questionInput.value = "";
     updateSendButton();
+}
+
+async function copyMessageText(messageText) {
+    try {
+        await navigator.clipboard.writeText(messageText);
+    } catch (error) {
+        console.error("Failed to copy message:", error);
+    }
 }
 
 //--------------
