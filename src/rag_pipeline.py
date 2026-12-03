@@ -22,26 +22,14 @@ def answer_question(question, db_dir, top_k=5, rerank_top_k=2, student_memory=No
             top_k=rerank_top_k
         )
 
-        sources = [
-            chunk["text"] for chunk in retrieved_chunks
-        ]
+        sources = [chunk["text"] for chunk in retrieved_chunks]
 
     # Send retrieved sources
-    yield {
-        "type": "sources",
-        "sources": sources
-    }
+    yield { "type": "sources", "sources": sources }
 
     # Combine retrieved texts into one context
     context = "\n\n".join(sources)
 
     # Generate the final answer using regulation and student memory
-    for token in generate_answer(
-        question,
-        context,
-        student_memory
-    ):
-        yield {
-            "type": "token",
-            "content": token
-        }
+    for token in generate_answer(question, context, student_memory):
+        yield { "type": "token", "content": token }

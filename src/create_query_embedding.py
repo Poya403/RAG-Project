@@ -3,7 +3,10 @@ from sentence_transformers import SentenceTransformer
 model = SentenceTransformer("intfloat/multilingual-e5-base")
 
 def create_query_embedding(question):
-
+    # Prevent excessively long input
+    if len(question) > 2000:
+        raise ValueError("The question is too long.")
+    
     query = "query: " + question
 
     # Check the token limit

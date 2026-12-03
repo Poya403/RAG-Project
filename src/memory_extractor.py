@@ -45,15 +45,15 @@ def extract_student_info(messages):
 
     ساختار خروجی باید دقیقاً شامل کلیدهای زیر باشد:
 
-    {{
-        "major": null,
-        "degree": null,
-        "university_name": null,
-        "current_semester": null,
-        "interests": [],
-        "skills": [],
-        "goal": null
-    }}
+    قالب جیسون:
+        major: null,
+        degree: null,
+        university_name: null,
+        current_semester: null,
+        interests: [],
+        skills: [],
+        goal: null
+    
 
     قوانین خروجی:
 
@@ -77,7 +77,7 @@ def extract_student_info(messages):
         "prompt": prompt,
         "stream": False,
         "format": "json",
-        "keep_alive": "30m",
+        "keep_alive": "10m",
         "options": {
             "temperature": 0,
             "num_predict": 300,

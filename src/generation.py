@@ -80,12 +80,12 @@ def generate_answer(question, context, student_memory=None):
         مثال:
 
         اطلاعات حافظه:
-        {
-            "major": "مهندسی کامپیوتر",
-            "degree": "کارشناسی",
-            "current_semester": "6"
-        }
-
+        درقالب جیسون:
+            major: مهندسی کامپیوتر,
+            degree: کارشناسی,
+            current_semester: 6
+        
+        
         سؤال:
         من دانشجوی ترم چندم هستم؟
 

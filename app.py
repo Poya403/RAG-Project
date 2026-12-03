@@ -30,10 +30,14 @@ def ask():
 
         question = data.get("question", "").strip()
         conversation_id = data.get("conversation_id")
-        
+
+        # Validate Question
         if not question:
             return jsonify({"error": "Please enter a question."}), 400
-    
+        
+        if len(question) > 2000:
+            return jsonify({"error": "Question must not exceed 2000 characters."}), 400
+        
         # Validate conversation ID
         if conversation_id is None:
             return jsonify({"error": "Conversation ID is required"}), 400
