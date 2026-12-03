@@ -77,7 +77,6 @@ async function displayConversationTitles() {
 }
 
 async function loadConversation(conversationId) {
-
     // Prevent loading while processing a question
     if (isProcessing) return;
 
@@ -255,11 +254,11 @@ conversationTitles.addEventListener("click", async function(event) {
 
             if (Number(currentConversationId) === Number(conversationId)) {
                 startNewChat();
+                updateMemoryButton(false);
             }
         }
         
     }
-
 });
 conversationTitles.addEventListener("click", function(event) {
     if (event.target.closest(".rename-btn")) {
@@ -286,6 +285,7 @@ document.getElementById("confirm-rename").addEventListener("click", async functi
 
         conversationTitle.querySelector(".title-text").textContent = newTitle;
         renameModal.style.display = "none";
+        document.getElementById("conversation-title").textContent = newTitle;
     }
 
 });
