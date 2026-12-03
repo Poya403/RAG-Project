@@ -12,6 +12,18 @@
 </head>
 <body>
     <div id="Chat">
+        <div id="chat-title-box">
+            <div id="chat-title">
+                <span id="conversation-title">گفت‌وگوی جدید</span>
+            </div>
+
+            <button id="toggle-memory-button">
+                <i class="fa-regular fa-bookmark"></i>
+                <span>ذخیره در حافظه</span>
+            </button>
+
+        </div>
+
         <div id="chat-content">
             <p id="welcome-msg">دانشجو عزیز ، چطور میتوانم کمکتان کنم؟</p> 
             <div id="chat-messages"></div>  
@@ -61,5 +73,6 @@
     <script src="{{ url_for('static', filename='js/resize_window.js') }}"></script>
     <script src="{{ url_for('static', filename='js/send_request.js') }}"></script>
     <script src="{{ url_for('static', filename='js/chat_history.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/memory_chat.js') }}"></script>
     <script src="{{ url_for('static', filename='js/modal_controller.js') }}"></script>
 </body>

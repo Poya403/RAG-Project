@@ -16,6 +16,7 @@ def initialize_database(DATABASE_PATH):
         CREATE TABLE IF NOT EXISTS conversations (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL DEFAULT 'New Chat',
+            memory_saved BOOLEAN NOT NULL DEFAULT FALSE,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
         );
@@ -39,6 +40,17 @@ def initialize_database(DATABASE_PATH):
 
             FOREIGN KEY (message_id)
             REFERENCES messages(id)
+            ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS memory (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            conversation_id INTEGER,
+            content TEXT NOT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+            FOREIGN KEY (conversation_id)
+            REFERENCES Conversation(id)
             ON DELETE CASCADE
         );
 
@@ -138,36 +150,54 @@ def save_message(DATABASE_PATH, conversation_id, role, content, sources=None):
 
     return message_id
 
-def get_messages(DATABASE_PATH, conversation_id):
+def get_conversation(DATABASE_PATH, conversation_id):
     connection = get_connection(DATABASE_PATH)
 
-    cursor = connection.execute(
-        """
-        SELECT id, role, content, created_at
-        FROM messages
-        WHERE conversation_id = ?
-        ORDER BY id ASC
-        """,
-        (conversation_id,)
-    )
+    try:
+        conversation = connection.execute(
+            """
+            SELECT title, memory_saved
+            FROM conversations
+            WHERE id = ? 
+            """, (conversation_id,)
+            ).fetchone()
 
-    messages = [dict(row) for row in cursor.fetchall()]
-
-    for message in messages:
+        if conversation is None:
+            return None
+        
         cursor = connection.execute(
             """
-            SELECT content
-            FROM message_sources
-            WHERE message_id = ?
+            SELECT id, role, content, created_at
+            FROM messages
+            WHERE conversation_id = ?
             ORDER BY id ASC
             """,
-            (message["id"],)
+            (conversation_id,)
         )
 
-        message["sources"] = [row["content"] for row in cursor.fetchall()]
+        messages = [dict(row) for row in cursor.fetchall()]
 
-    connection.close()
-    return messages
+        for message in messages:
+            cursor = connection.execute(
+                """
+                SELECT content
+                FROM message_sources
+                WHERE message_id = ?
+                ORDER BY id ASC
+                """,
+                (message["id"],)
+            )
+
+            message["sources"] = [row["content"] for row in cursor.fetchall()]
+
+        return {
+            "title": conversation['title'],
+            "memory_saved": bool(conversation["memory_saved"]),
+            "messages": messages
+        }
+    
+    finally:
+        connection.close()
 
 def get_conversations(DATABASE_PATH):
     connection = get_connection(DATABASE_PATH)

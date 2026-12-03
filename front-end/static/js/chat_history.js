@@ -26,10 +26,16 @@ async function getConversationMessages(conversationId) {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "Failed to retrieve messages.");
+            throw new Error(data.error || "Failed to retrieve conversation.");
         }
 
-        return data;
+        document.getElementById("conversation-title").textContent = data.title;
+
+        // Update memory state
+        memorySaved = data.memory_saved;
+        updateMemoryButton(memorySaved);
+        
+        return data.messages;
 
     } catch (error) {
         console.error("Error loading conversation:", error);

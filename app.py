@@ -2,6 +2,7 @@ from pathlib import Path
 
 from flask import Flask, render_template, request, jsonify, Response
 from src.chat_database import *
+from src.chat_memory import *
 from src.web.response_utils import generate_answer
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -135,12 +136,32 @@ def renameConversation():
 @app.route("/conversations/<int:conversation_id>", methods=["GET"])
 def load_conversation(conversation_id):
     try:
-        messages = get_messages(DB_DIR, conversation_id)
+        conversation = get_conversation(DB_DIR, conversation_id)
 
-        return jsonify(messages), 200
-
+        if conversation is None:
+            return jsonify({"error": "Conversation not found"}), 404
+        
+        return jsonify(conversation), 200
+    
     except Exception as error:
         return jsonify({"error": str(error)}), 500
 
+@app.route("/conversations/<int:conversation_id>/memory", methods=["POST"])
+def toggle_conversation_memory(conversation_id):
+    try:
+        memory_saved = toggle_memory_saved(DB_DIR, conversation_id)
+
+        if memory_saved is None:
+            return jsonify({
+                "error": "Conversation not found"
+            }), 404
+
+        return jsonify({
+            "memory_saved": memory_saved
+        }), 200
+
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+    
 if __name__ == "__main__":
     app.run(debug=True)
