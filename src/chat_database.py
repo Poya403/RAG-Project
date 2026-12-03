@@ -46,12 +46,15 @@ def initialize_database(DATABASE_PATH):
         CREATE TABLE IF NOT EXISTS memory (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             conversation_id INTEGER,
+            key TEXT NOT NULL,
             content TEXT NOT NULL,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
             FOREIGN KEY (conversation_id)
-            REFERENCES Conversation(id)
-            ON DELETE CASCADE
+            REFERENCES Conversations(id)
+            ON DELETE CASCADE,
+
+            UNIQUE(conversation_id, key)
         );
 
         CREATE INDEX IF NOT EXISTS
@@ -145,8 +148,25 @@ def save_message(DATABASE_PATH, conversation_id, role, content, sources=None):
         (conversation_id,)
     )
 
+    memory_saved = False
+    
+    if role == "user":
+        result = connection.execute(
+            """
+            SELECT memory_saved
+            FROM conversations
+            WHERE id = ?
+            """,(conversation_id,)
+        ).fetchone()
+
+        memory_saved = bool(result["memory_saved"]) if result else False
+        
     connection.commit()
     connection.close()
+
+    if role == "user" and memory_saved:
+        from .chat_memory import store_messages
+        store_messages(DATABASE_PATH, conversation_id)
 
     return message_id
 

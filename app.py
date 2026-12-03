@@ -4,6 +4,7 @@ from flask import Flask, render_template, request, jsonify, Response
 from src.chat_database import *
 from src.chat_memory import *
 from src.web.response_utils import generate_answer
+from src.chat_memory import get_student_memory
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_DIR = BASE_DIR / "data" / "chat_history.db"
@@ -44,7 +45,7 @@ def ask():
             role="user",
             content=question
         )
-        
+
         response_stream = generate_answer(
             question=question,
             db_vector_dir=DB_VC_DIR,
@@ -164,4 +165,4 @@ def toggle_conversation_memory(conversation_id):
         return jsonify({"error": str(error)}), 500
     
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True,use_reloader=False)
