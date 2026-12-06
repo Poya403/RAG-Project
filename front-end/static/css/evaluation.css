@@ -74,10 +74,10 @@ body {
 
 .evaluation-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-columns: minmax(0, 1fr) 500px;
     gap: 26px;
     align-items: start;
-    direction: ltr;
+    direction: rtl;
     margin-top: 25px;
 }
 
