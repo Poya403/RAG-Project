@@ -177,7 +177,7 @@ def toggle_conversation_memory(conversation_id):
 
 #     return render_template("evaluation.html", questions=questions)
 
-@app.route("/evaluation")
+@app.route("evaluation")
 def evaluation_page():
     print("Evaluation route called!")
 

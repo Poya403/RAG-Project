@@ -14,11 +14,11 @@
             <div class="conversation-info">
                 <span class="header-label">
                     <i class="fa-solid fa-chart-line"></i>
-                    گزارش ارزیابی گفتگو
+                    گزارش ارزیابی چت بات
                 </span>
 
                 <h1 id="conversation-title">
-                    گفت‌وگوی جدید
+                   برای متداول ترین سوالات
                 </h1>
             </div>
 
@@ -41,32 +41,19 @@
                     <!-- Question -->
                     <section class="evaluation-section question-section">
                         <h3 class="section-title"> سؤال </h3>
-
-                        <p id="question-content">
-                            دانشجویی که در چند نیمسال متوالی مشروط شده است،
-                            تحت چه شرایطی ممکن است از ادامه تحصیل محروم شود؟
-                        </p>
+                        <p id="question-content"> بر روی یک سوال کلیک کنید. </p>
                     </section>
 
                     <!-- Expected Answer -->
                     <section class="evaluation-section expected-section">
                         <h3 class="section-title"> پاسخ مورد انتظار </h3>
-                        <p id="expected-answer">
-                            اگر دانشجو در دوره کارشناسی پیوسته ۳ نیمسال
-                            متوالی یا متناوب مشروط شود، از ادامه تحصیل
-                            محروم می‌شود.
-                        </p>
+                        <p id="expected-answer"> </p>
                     </section>
 
                     <!-- Chatbot Answer -->
                     <section class="evaluation-section chatbot-section">
                         <h3 class="section-title"> پاسخ چت‌بات </h3>
-
-                        <p id="chatbot-answer">
-                            چنانچه دانشجو در دوره کارشناسی پیوسته ۳ نیمسال
-                            اعم از متوالی یا متناوب مشروط شود، از ادامه
-                            تحصیل محروم می‌شود.
-                        </p>
+                        <p id="chatbot-answer"> </p>
                     </section>
                 </article>
 
@@ -267,7 +254,11 @@
 
                 <div class="questions-list">
                     {% for item in questions %}
-                        <button type="button" class="question-item" data-id="{{ item.id }}">
+                        <button type="button" 
+                            class="question-item" 
+                            data-id="{{ item.id }}"
+                            data-expected="{{ item.expected_answer }}"
+                            data-actual="{{ item.actual_answer }}">
 
                             <span class="question-number">
                                 {{ "%02d"|format(item.id) }}
