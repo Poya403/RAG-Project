@@ -16,7 +16,8 @@ def migrate_database(connection):
     #     """)
 
     connection.execute("""
-            Drop TABLE memory
+            Delete from messages
+            where id=399
          """)
     connection.commit()
 

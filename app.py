@@ -1,14 +1,16 @@
 from pathlib import Path
-
+import json
 from flask import Flask, render_template, request, jsonify, Response
 from src.chat_database import *
 from src.chat_memory import *
 from src.web.response_utils import generate_answer
 from src.chat_memory import get_student_memory
+from src.evaluation.automatic_evaluator import run_evaluation
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_DIR = BASE_DIR / "data" / "chat_history.db"
 DB_VC_DIR = BASE_DIR / "data" / "vector_db"
+RESULTS_FILE = BASE_DIR / "data" / "evaluation" / "evaluation_results.json"
 
 # Initialize chat history database
 initialize_database(DB_DIR)
@@ -167,6 +169,40 @@ def toggle_conversation_memory(conversation_id):
 
     except Exception as error:
         return jsonify({"error": str(error)}), 500
-    
+
+# @app.route("/evaluation")
+# def evaluation_page():
+#     with open(RESULTS_FILE, "r", encoding="utf-8") as file:
+#         questions = json.load(file)
+
+#     return render_template("evaluation.html", questions=questions)
+
+@app.route("/evaluation")
+def evaluation_page():
+    print("Evaluation route called!")
+
+    try:
+        with open(RESULTS_FILE, "r", encoding="utf-8") as file:
+            questions = json.load(file)
+
+        print(f"Questions loaded: {len(questions)}")
+
+        return render_template("evaluation.html", questions=questions)
+
+    except Exception as error:
+        print("Evaluation error:", error)
+        raise
+
+@app.route("/api/evaluation/run/<int:question_id>", methods=["POST"])
+def start_automatic_evaluation(question_id):
+    try:
+        result = run_evaluation(question_id)
+
+        return jsonify({"success": True, "data": result})
+
+    except Exception as error:
+        return jsonify({ "success": False, "error": str(error) }), 500
+
 if __name__ == "__main__":
+    print(app.url_map)
     app.run(debug=True,use_reloader=False)

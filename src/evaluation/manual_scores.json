@@ -1,0 +1,2612 @@
+[
+    {
+        "id": 1,
+        "question": "حداقل تعداد واحدی که دانشجو باید در هر نیمسال تحصیلی انتخاب کند چند واحد است؟",
+        "actual_answer": "حداقل تعداد واحدی که دانشجو باید در هر نیمسال تحصیلی انتخاب کند 12 واحد است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 2,
+        "question": "حداکثر چند واحد درسی را می‌توان در یک نیمسال تحصیلی انتخاب کرد؟",
+        "actual_answer": "حداکثر 20 واحد درسی در هر نیمسال تحصیلی قابل اخذ است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 3,
+        "question": "حداکثر تعداد واحد قابل اخذ در بازه تابستان چقدر است؟",
+        "actual_answer": "حداکثر تعداد واحد قابل اخذ در بازه تابستان 6 واحد است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 4,
+        "question": "اگر معدل دانشجو در یک نیمسال حداقل ۱۷ باشد، در نیمسال بعد چند واحد می‌تواند انتخاب کند؟",
+        "actual_answer": "اگر ميانگين نمرات دانشجو در نيمسال تحصيلي حداقل 17 باشد، با تاييد گروه آموزشي در نيمسال تحصيلي بعد ميتواند حداکثر تا 42 واحد درسي اخذ نمايد.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 5,
+        "question": "حداقل معدل کل مورد نیاز برای دریافت مدرک کاردانی بین‌مقطعی چقدر است؟",
+        "actual_answer": "حداقل معدل کل مورد نیاز برای دریافت مدرک کاردانی بین‌مقطعی 12 است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 6,
+        "question": "دانشجویان در هر نیمسال حداکثر چند درس می‌توانند در مرحله حذف و اضافه تغییر دهند؟",
+        "actual_answer": "حداکثر 2 درس در مرحله حذف و اضافه قابل تغییر است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 7,
+        "question": "آیا ثبت‌نام مقدماتی برای نیمسال آینده اجباری است؟",
+        "actual_answer": "بله، ثبت‌نام مقدماتی نیمسال آوریل برای دانشجویان الزامی است. حداقل 12 واحد و حداکثر 24 واحد قابل اخذ در ثبت‌نام مقدماتی می‌باشد.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 8,
+        "question": "آیا بازه تابستان به‌عنوان یک نیمسال تحصیلی محسوب می‌شود؟",
+        "actual_answer": "خیر، بازه تابستان به عنوان یک نیمسال تحصیلی محسوب نمی‌شود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 9,
+        "question": "آیا نمرات دروس تابستان در معدل کل دانشجو تأثیر دارند؟",
+        "actual_answer": "بله، نمرات دروس گذرانده شده در بازه تابستان در معدل کل دانشجو محاسبه می‌شوند. با این حال، این نمرات مشمول ضوابط این آیین‌نامه یا تبصره 2 این ماده نمی‌شوند.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 10,
+        "question": "دانشجو برای اخذ درس به‌صورت معرفی به استاد باید چه شرایطی داشته باشد؟",
+        "actual_answer": "دانشجویی که قبلاً یک درس عملى-نظری را اخذ کرده ولی نمره قبولی کسب نکرده باشد و دوره عملی آن درس را گذرانده باشد، می‌تواند با رعایت مفاد تبصره 20 این ماده، بخش نظری آن درس را به صورت معرفی به استاد اخذ نماید.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 11,
+        "question": "تفاوت ثبت‌نام مقدماتی با انتخاب واحد اصلی چیست؟",
+        "actual_answer": "ثبت‌نام مقدماتی حداقل 12 واحد و حداکثر 24 واحد در هر نيمسال تحصيلي است. انتخاب واحد اصلی حداقل 12 واحد درسي در هر نيمسال تحصيلي الزامي است و اضافه بر ثبت نام مقدماتي، 3 درس قابل اخذ و حذف در انتخاب واحد نيمسال می‌باشد.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 12,
+        "question": "شرایط استفاده از حداکثر ظرفیت واحدهای درسی در یک نیمسال برای دانشجویان دارای معدل بالا چیست؟",
+        "actual_answer": "دانشجویان کلیه رشته‌های تحصیلی می‌توانند حداکثر 2 درس از جدول دروس عمومی- اختیاری در چارچوب سنوات مجاز و مازاد بر سقف واحدهای دوره با ثبت نمره دروس و تأثیر در معدل نیمسال و معدل کل اخذ نمایند.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 13,
+        "question": "در چه شرایطی دانشجو می‌تواند در نیمسال آخر تا ۲۴ واحد درسی انتخاب کند؟",
+        "actual_answer": "در نیمسال تحصیلی آخر که دانشجو صرفاً 24 واحد درسی باقیمانده داشته باشد و میانگین کل نمرات دانشجو کمتر از 10 نباشد، می‌تواند 24 واحد درسی را اخذ نماید. این موضوع با تایید گروه آموزشی مشروط است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 14,
+        "question": "اگر دانشجو برای فارغ‌التحصیلی حداکثر ۸ واحد باقی‌مانده داشته باشد، آیا می‌تواند این واحدها را در تابستان بگذراند؟",
+        "actual_answer": "بله، دانشجو می‌تواند حداکثر 8 واحد باقی‌مانده را در بازه تابستان بگذراند. این امر با تایید گروه آموزشی امکان‌پذیر است و نمرات کسب شده در بازه تابستان در میانگین کل دانشجو محاسبه می‌شود، اما مشمول ضوابط این آیین‌نامه یا تبصره 2 این ماده نمی‌شود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 15,
+        "question": "شرایط اخذ درس به‌صورت معرفی به استاد چیست و چه محدودیت‌هایی برای این روش وجود دارد؟",
+        "actual_answer": "شرایط اخذ درس به‌صورت معرفی به استاد این است که دانشجو قبلاً یک درس عملی-نظری را اخذ نکرده باشد اما دوره عملی آن درس را گذرانده باشد و همچنین انتخاب دروس عملی-نظری که قبلًا اخذ نشده باشد و دروس صرفاً عملی بهصورت معرفی به استاد ممنوع است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 16,
+        "question": "آیا دانشجو می‌تواند دروسی را که قبلاً نگذرانده است، به‌صورت معرفی به استاد انتخاب کند؟",
+        "actual_answer": "بله، چنانچه دانشجو قبلًا یک درس عملي-نظری را اخذ ولي نمره قبولي کسب نكرده است اما دوره عملي آن درس را گذرانده باشد، می‌تواند با رعایت مفاد تبصره 20 این ماده بخش نظری آن درس را به صورت معرفی به استاد اخذ نماید.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 17,
+        "question": "شرایط اخذ درس کارآموزی در طول نیمسال تحصیلی چیست؟",
+        "actual_answer": "در صورت تمایل دانشجو به انجام کارآموزی در طول ترم تحصیلی، اخذ درس کارآموزی صرفاً با تشخیص گروه و موافقت دانشکده با رعایت موارد زیر بلامانع است:\n\n1) در صورتیکه محل کارآموزی در محدوده شهرستان شاهرود باشد، مجموع واحدهای اخذ شده به علاوه واحد کارآموزی برای کارآموزی‌های نیم و یک واحدی حداکثر 17 واحد و برای کارآموزی‌های دو واحدی حداکثر 15 واحد تعیین می‌شود.\n2) در صورتیکه محل کارآموزی در محدوده استان سمنان باشد، مجموع واحدهای اخذ شده به علاوه کارآموزی حداکثر 13 واحد تعیین می‌شود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 18,
+        "question": "چرا انجام کارآموزی در بازه تابستان مورد تأکید دانشگاه قرار گرفته است؟",
+        "actual_answer": "الف) انجام کارآموزی به منظور بالا بردن سطح کیفی و کمی کارآموزی در بازه تابستان تاکید می شود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 19,
+        "question": "در چه شرایطی امکان معادل‌سازی نمرات دروس گذرانده‌شده برای دانشجویان انتقالی یا تغییر رشته‌ای وجود دارد؟",
+        "actual_answer": "معادل‌سازی نمرات دروس گذرانده‌شده برای دانشجویان انتقالی یا تغییر رشته‌ای در شرایط زیر امکان‌پذیر است:\n\nالف) دروس از دوره یا دوره هایي که منتج به اخذ یک مدرک تحصيلي رسمي شده باشد، نميتواند معادل سازی شود.\n\nب) به منظور جلوگيری از تضييع حقوق دیگر دانشجویان، معادلسازی و پذیرش واحدهای درسي گذرانده شده دانشجو در گروه آموزشي جديد بررسي و فقط دروسي از وی پذیرفته ميشود که:\n1) در دانشگاههای دولتي (غير از دانشگاه پيام نور) گذرانده باشد.\n2) به تشخيص گروه آموزشي با دروس رشته یا گرایش جدید، اشتراک محتوایي (طبق سرفصل مصوب) داشته باشد.\n3) معادلسازی دروس صرفاً در شيوه های آموزشي هم عرض (حضوری به حضوری)، انجام ميشود. لذا فقط دروسي که دانشجو در دورههای حضوری گذرانده باشد، قابل معادل سازی م",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 20,
+        "question": "تفاوت مدرک کاردانی بین‌مقطعی با گواهی تعداد واحدهای گذرانده‌شده چیست؟",
+        "actual_answer": "در صورت عدم گذراندن حداقل 68 واحد درسی با نمره قبولی و داشتن میانگین کل واحدهای گذرانده شده 12 یا بالاتر، دانشجو می‌تواند مدرک دوره کاردانی همان رشته را دریافت کند. در غیر این صورت، فقط یک گواهی مبنی بر تعداد واحدهای گذرانده شده داده می‌شود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 21,
+        "question": "من دانشجوی کارشناسی مهندسی کامپیوتر هستم و معدل نیمسال قبلی من ۱۸ شده است. آیا می‌توانم در نیمسال آینده بیشتر از ۲۰ واحد انتخاب کنم؟",
+        "actual_answer": "طبق ماده 17 آیین‌نامه، انتخاب حداقل 12 واحد درسی در هر نیمسال تحصیلی برای دانشجویان الزامی است. تبصره 1 این ماده حداکثر واحد قابل اخذ در هر نیمسال تحصیلی را 20 واحد و در بازه تابستان 6 واحد تعیین می‌کند. بنابراین، شما نمی‌توانید بیشتر از 20 واحد را در نیمسال آینده انتخاب کنید.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 22,
+        "question": "من فقط ۶ واحد تا فارغ‌التحصیلی فاصله دارم. آیا می‌توانم این واحدها را در تابستان انتخاب کنم؟",
+        "actual_answer": "بله، با تایید گروه آموزشی، می‌توانید حداکثر 6 واحد باقی‌مانده را در بازه تابستان اخذ کنید.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 23,
+        "question": "اگر در نیمسال آخر فقط ۲۴ واحد درسی برای من باقی مانده باشد، آیا می‌توانم تمام آن‌ها را انتخاب کنم؟",
+        "actual_answer": "بله، در نیمسال تحصیلی آخر که 24 واحد درسی باقیمانده دارید، می‌توانید صرف نظر از میانگین کل (کمتر از 10 نباشد) و مشروط به تایید گروه آموزشی، تمام 24 واحد درسی را اخذ نمایید.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 24,
+        "question": "اگر در یک نیمسال کمتر از ۱۲ واحد انتخاب کنم، چه اتفاقی برای وضعیت تحصیلی من می‌افتد؟",
+        "actual_answer": "در صورت انتخاب کمتر از 12 واحد در نیمسال، نمرات شما در آن نیمسال در میانگین کل شما محاسبه می‌شود و چنانچه میانگین نیمسال کمتر از 12 شود، آن نیمسال جزو مشروطي محسوب نمی‌شود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 25,
+        "question": "اگر دانشجو در بازه تابستان چند درس را با نمره پایین بگذراند، آیا این نمرات می‌توانند باعث مشروطی او شوند؟",
+        "actual_answer": "بله، اگر دانشجو در بازه تابستان چند درس را با نمره پایین بگذراند، این نمرات می‌توانند باعث مشروطی او شوند.\n\nتبصره 17: نمرات دروسي که دانشجو در بازه تابستان ميگذراند، تنها در ميانگين کل دانشجو محاسبه ميشود و نمرات کسب شده در بازه تابستان، مشمول ضوابط مشروطي این آیين نامه یا تبصره 2 این ماده نميشود.\n\nتبصره 18: نمرات دانشجو در نيمسالي که الزاماً کمتر از 12 واحد انتخاب ميکند و کسر بودن واحدها خارج از اراده اوست، همانند دروس بازه تابستاني در ميانگين کل او محاسبه ميشود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 26,
+        "question": "اگر دانشجو یک درس عملی-نظری را قبلاً انتخاب کرده باشد، اما در آن قبول نشده باشد و بخش عملی را گذرانده باشد، آیا می‌تواند بخش نظری را به‌صورت معرفی به استاد بگذراند؟",
+        "actual_answer": "",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 27,
+        "question": "اگر دانشجو در شهرستان شاهرود مشغول کارآموزی باشد، چه محدودیتی برای مجموع واحدهای انتخابی او در طول ترم وجود دارد؟",
+        "actual_answer": "",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 28,
+        "question": "اگر دانشجو بخواهد در یک نیمسال هم درس کارآموزی و هم سایر دروس را انتخاب کند، چه شرایطی باید رعایت شود؟",
+        "actual_answer": "",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 29,
+        "question": "اگر دانشجو از دانشگاه انصراف داده باشد و پس از چند سال بخواهد دوباره ادامه تحصیل دهد، آیا امکان معادل‌سازی دروس قبلی او وجود دارد؟",
+        "actual_answer": "بله، امکان معادل‌سازی دروس قبلی وجود دارد، به شرطی که از زمان انصراف بیش از 5 سال نگذشته باشد و حداقل نمره قابل قبول 12 را در دانشگاه یا رشته مبداء کسب کرده باشد. این بند برای دانشجویان ورودی 1404-1405 و پس از آن به طور کامل اجرا می‌شود و برای دانشجویان ورودی 1402-1403 و 1403-1404، فقط شامل دروس گذرانده نشده تا تاریخ 1404-08-14 می‌باشد.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 30,
+        "question": "اگر دانشجویی در دوره کارشناسی حداقل ۶۸ واحد درسی را با معدل کل ۱۲ گذرانده باشد و از ادامه تحصیل منصرف شود، چه مدرکی می‌تواند دریافت کند؟",
+        "actual_answer": "در صورتي که دانشجوی منصرف یا محروم از تحصيل در دوره کارشناسی پيوسته حداقل 68 واحد درسي (شامل حداکثر 10 واحد دروس عمومي) را با نمره قبـولي بگذراند و ميانگـين کل واحدهای گذرانده شده وی 12 یا بالاتر باشد، ميتواند مدرک دوره کارداني همان رشته را دریافت کند.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 31,
+        "question": "دانشجویی معدل نیمسال قبلش ۱۷.۵ است و در نیمسال آینده قصد دارد ۲۲ واحد انتخاب کند. آیا این کار با تأیید گروه آموزشی امکان‌پذیر است؟",
+        "actual_answer": "با توجه به ماده 17 و تبصره 20 آیین‌نامه، اگر دانشجو معدل نیمسال قبلش حداقل 17 باشد، می‌تواند با تایید گروه آموزشی حداکثر 42 واحد درسی در نیمسال بعد اخذ کند. از آنجایی که دانشجو معدل 17.5 دارد، می‌تواند 22 واحد را با تایید گروه آموزشی انتخاب کند.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 32,
+        "question": "دانشجویی در نیمسال آخر خود ۲۴ واحد باقی‌مانده دارد، اما معدل کل او کمتر از ۱۲ است. آیا همچنان می‌تواند تمام ۲۴ واحد را انتخاب کند؟",
+        "actual_answer": "خیر، دانشجو نمی‌تواند تمام ۲۴ واحد را انتخاب کند. بر اساس تبصره ۳ ماده ۱۷، دانشجو صرفاً در صورتی که ۲۴ واحد باقی‌مانده داشته باشد می‌تواند تمام آن‌ها را انتخاب کند، مشروط بر اینکه میانگین کل او کمتر از ۱۲ نباشد. اگر میانگین کل او کمتر از ۱۲ باشد، انتخاب ۲۴ واحد مشروط است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 33,
+        "question": "دانشجویی برای فارغ‌التحصیلی به ۴ واحد نظری نیاز دارد. آیا می‌تواند هر دو درس را به‌صورت معرفی به استاد انتخاب کند؟",
+        "actual_answer": "خیر، دانشجو نمی‌تواند هر دو درس را به‌صورت معرفی به استاد انتخاب کند.\n\nتبصره 20 بیان می‌کند که در صورت باقی‌مانده حداکثر دو درس نظری تا سقف 4 واحد، با تایید گروه آموزشی می‌توان این دو درس را به صورت معرفی به استاد در نیمسال تحصیلی یا بازه تابستان اخذ کرد. بنابراین، اگر دانشجو برای فارغ‌التحصیلی به 4 واحد نظری نیاز داشته باشد، می‌تواند حداکثر دو واحد را به صورت معرفی اخذ کند و بقیه را در بازه تابستان اخذ نماید.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 34,
+        "question": "دانشجویی قصد دارد در تابستان ۸ واحد انتخاب کند، درحالی‌که فقط ۶ واحد مجاز است. آیا شرایط خاصی برای این وضعیت وجود دارد؟",
+        "actual_answer": "بله، شرایط خاصی وجود دارد. با تایید گروه آموزشی، دانشجو می‌تواند واحدهای مذکور را در بازه تابستان اخذ کند.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 35,
+        "question": "آیا دانشجو می‌تواند هم‌زمان از شرایط ویژه اخذ ۲۴ واحد در نیمسال آخر و شرایط اخذ واحد در تابستان برای دانشجویان نزدیک به فارغ‌التحصیلی استفاده کند؟",
+        "actual_answer": "بله، چنانچه دانشجو شروع و انجام کارآموزی از نیمسال بعد یا بازه تابستان باشد، دانشجو مجاز به اخذ کليه واحدهای باقيمانده با احتساب کارآموزی (حداکثر 24 واحد) ميباشد.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 36,
+        "question": "اگر دانشجو در مرحله انتخاب واحد، دروسی را انتخاب کند که در ثبت‌نام مقدماتی مشخص نکرده است، چه محدودیتی برای تعداد این دروس وجود دارد؟",
+        "actual_answer": "دانشجو موظف است حداقل 12 واحد درسی در هر نیمسال تحصیلی انتخاب کند. تبصره 8 این ماده به دانشجو اجازه می‌دهد علاوه بر 3 درس ثبت‌نام مقدماتی، 3 درس دیگر را نیز انتخاب کند.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 37,
+        "question": "اگر دانشجو در مرحله حذف و اضافه بخواهد سه درس را حذف یا اضافه کند، آیا این کار مجاز است؟",
+        "actual_answer": "انتخاب حداقل 12 واحد درسی در هر نیمسال تحصیلی برای دانشجو الزامی است (ماده 17). حذف یا اضافه کردن دروس در مرحله حذف و اضافه توسط دانشجو مجاز نیست.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 38,
+        "question": "اگر دانشجو در نیمسال تحصیلی درس کارآموزی دو واحدی داشته باشد و محل کارآموزی او خارج از شهرستان شاهرود باشد، چه شرایطی برای انتخاب سایر واحدها باید بررسی شود؟",
+        "actual_answer": "در صورتی که محل کارآموزی در محدوده استان سمنان باشد، مجموع واحدهای اخذ شده به علاوه کارآموزی حداکثر 13 واحد تعیین می‌شود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 39,
+        "question": "اگر دانشجو از دانشگاهی غیردولتی به دانشگاه دولتی منتقل شود، آیا چنین انتقالی طبق مقررات امکان‌پذیر است؟",
+        "actual_answer": "طبق ماده 21، انتقال دانشجو از دانشگاه غیردولتی به دولتی، از شهریه پرداز به رایگان، از غیرحضوری به نیمه حضوری و حضوری، و از نیمه حضوری به حضوری، از پذیرش سوابق تحصیلی به پذیرش با آزمون ممنوع است، ولی عكس آن مجاز است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 40,
+        "question": "اگر دانشجویی بخواهد رشته تحصیلی خود را تغییر دهد، چه محدودیت‌هایی برای انتقال و تغییر رشته وجود دارد؟",
+        "actual_answer": "دانشجوی دوره کارشناسی پيوسته می‌تواند در صورت دارا بودن شرایط زیر و موافقت دانشگاه، مشروط به امکان ادامه تحصیل در (سنوات مجاز باقیماند) رشته تحصیلی خود را تغییر دهد.\n\nمحدودیت‌ها:\n1.  نمره اکتسابی دانشجو در آزمون سراسری گروه آزمایشي ذیربط از نمره خام آخرین فرد پذیرفته شده در آن رشته/گرایش در دانشگاه و در سال پذیرش (با تایيد سازمان سنجش آموزش کشور)، کمتر نباشد.\n2.  حداقل 1/6 و حداکثر 2/3 واحدهای درسی دوره را گذرانده باشد.\n3.  دانشجو فقط یکبار می‌تواند با رعایت ضوابط تغییر رشته دهد.\n4.  تغییر رشته دانشجویي که پذیرش وی در دوره تحصيلي از طریق بدون آزمون (پذیرش با سوابق تحصيلي) باشد به رشته هایي که پذیرش در آنها از طریق آزمون سراسری صورت گرفته باشد (",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 41,
+        "question": "شهریه هر واحد درسی در دانشگاه صنعتی شاهرود چقدر است؟",
+        "actual_answer": "متاسفم، متن آیین‌نامه حاوی اطلاعات مربوط به شهریه هر واحد درسی نیست.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 42,
+        "question": "زمان دقیق شروع انتخاب واحد نیمسال آینده چه تاریخی است؟",
+        "actual_answer": "انتخاب حداقل 12 واحد درسی در هر نیمسال تحصیلی برای دانشجو الزامی است. اطلاعات مربوط به زمان دقیق شروع انتخاب واحد نیمسال آینده در متن آیین‌نامه ارائه نشده است.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 43,
+        "question": "نام رئیس فعلی دانشگاه صنعتی شاهرود چیست؟",
+        "actual_answer": "متن آیین‌نامه حاوی اطلاعاتی درباره نام رئیس دانشگاه صنعتی شاهرود نیست.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 44,
+        "question": "آیا دانشگاه صنعتی شاهرود برای دانشجویان کارشناسی وام مسکن ارائه می‌دهد؟",
+        "actual_answer": "متن آیین‌نامه هیچ اشاره‌ای به ارائه وام مسکن به دانشجویان کارشناسی در دانشگاه صنعتی شاهرود نمی‌کند.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    },
+    {
+        "id": 45,
+        "question": "شماره تلفن مستقیم مدیر گروه مهندسی کامپیوتر چیست؟",
+        "actual_answer": "متاسفم، این آیین‌نامه شامل اطلاعات تماس مدیر گروه مهندسی کامپیوتر نمی‌شود.",
+        "review_status": "pending",
+        "criteria": {
+            "accuracy": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "relevance": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "completeness": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "document_fidelity": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "hallucination": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "out_of_scope": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "multi_part": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "memory": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "missing_info": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            },
+            "readability": {
+                "applicable": null,
+                "score": null,
+                "note": ""
+            }
+        }
+    }
+]

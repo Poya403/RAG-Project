@@ -1,19 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ارزیابی پاسخ چت‌بات</title>
-    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/evaluation.css') }}"> -->
-    <link rel="stylesheet" href="../static/css/evaluation.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/evaluation.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
     <div class="evaluation-page">
         <!-- Conversation Header -->
         <header class="evaluation-header">
-
             <div class="conversation-info">
                 <span class="header-label">
                     <i class="fa-solid fa-chart-line"></i>
@@ -31,226 +28,263 @@
 
         </header>
 
-        <main id="evaluation-results">
-            <!-- Question and Answers -->
-            <article class="evaluation-card conversation-card">
+        <div class="evaluation-layout">
+            <main id="evaluation-results">
+                <!-- Question and Answers -->
+                <article class="evaluation-card conversation-card">
 
-                <div class="card-heading">
-                    <i class="fa-solid fa-comments"></i>
-                    <h2>بررسی پاسخ چت‌بات</h2>
-                </div>
+                    <div class="card-heading">
+                        <i class="fa-solid fa-comments"></i>
+                        <h2>بررسی پاسخ چت‌بات</h2>
+                    </div>
 
-                <!-- Question -->
-                <section class="evaluation-section question-section">
-                    <h3 class="section-title"> سؤال </h3>
+                    <!-- Question -->
+                    <section class="evaluation-section question-section">
+                        <h3 class="section-title"> سؤال </h3>
 
-                    <p id="question-content">
-                        دانشجویی که در چند نیمسال متوالی مشروط شده است،
-                        تحت چه شرایطی ممکن است از ادامه تحصیل محروم شود؟
-                    </p>
+                        <p id="question-content">
+                            دانشجویی که در چند نیمسال متوالی مشروط شده است،
+                            تحت چه شرایطی ممکن است از ادامه تحصیل محروم شود؟
+                        </p>
+                    </section>
+
+                    <!-- Expected Answer -->
+                    <section class="evaluation-section expected-section">
+                        <h3 class="section-title"> پاسخ مورد انتظار </h3>
+                        <p id="expected-answer">
+                            اگر دانشجو در دوره کارشناسی پیوسته ۳ نیمسال
+                            متوالی یا متناوب مشروط شود، از ادامه تحصیل
+                            محروم می‌شود.
+                        </p>
+                    </section>
+
+                    <!-- Chatbot Answer -->
+                    <section class="evaluation-section chatbot-section">
+                        <h3 class="section-title"> پاسخ چت‌بات </h3>
+
+                        <p id="chatbot-answer">
+                            چنانچه دانشجو در دوره کارشناسی پیوسته ۳ نیمسال
+                            اعم از متوالی یا متناوب مشروط شود، از ادامه
+                            تحصیل محروم می‌شود.
+                        </p>
+                    </section>
+                </article>
+
+
+                <!-- Evaluation Metrics -->
+                <section class="evaluation-card metrics-card">
+                    <div class="card-heading">
+                        <i class="fa-solid fa-list-check"></i>
+                        <h2>معیارهای ارزیابی</h2>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <article class="metric-item" id="correctness">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>صحت پاسخ</h3>
+                                <p>میزان درستی اطلاعات ارائه‌شده</p>
+                            </div>
+
+                            <span class="metric-score" id="correctness-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="relevance">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-link"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>ارتباط پاسخ با سؤال</h3>
+                                <p>میزان ارتباط پاسخ با درخواست کاربر</p>
+                            </div>
+
+                            <span class="metric-score" id="relevance-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="completeness">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>کامل بودن پاسخ</h3>
+                                <p>میزان پوشش نکات مورد انتظار</p>
+                            </div>
+
+                            <span class="metric-score" id="completeness-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="faithfulness">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-file-shield"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>وفاداری به مستندات</h3>
+                                <p>میزان انطباق پاسخ با منابع معتبر</p>
+                            </div>
+
+                            <span class="metric-score" id="faithfulness-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="hallucination-resistance">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>مقابله با توهم</h3>
+                                <p>پرهیز از تولید اطلاعات نادرست</p>
+                            </div>
+
+                            <span class="metric-score" id="hallucination-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="out-of-scope">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-filter-circle-xmark"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>مدیریت سؤالات خارج از حوزه</h3>
+                                <p>تشخیص سؤالات خارج از محدوده دانش</p>
+                            </div>
+
+                            <span class="metric-score" id="out-of-scope-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="complex-question">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>درک سؤالات چندبخشی و مبهم</h3>
+                                <p>توانایی تحلیل سؤالات پیچیده</p>
+                            </div>
+
+                            <span class="metric-score" id="complex-question-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="memory-performance">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-memory"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>عملکرد حافظه</h3>
+                                <p>میزان استفاده صحیح از اطلاعات قبلی</p>
+                            </div>
+
+                            <span class="metric-score" id="memory-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="missing-information">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>مدیریت اطلاعات ناموجود</h3>
+                                <p>تشخیص و اعلام نبود اطلاعات کافی</p>
+                            </div>
+
+                            <span class="metric-score" id="missing-information-score">
+                                100%
+                            </span>
+                        </article>
+
+                        <article class="metric-item" id="readability">
+                            <div class="metric-icon">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </div>
+
+                            <div class="metric-info">
+                                <h3>کیفیت نگارش و خوانایی</h3>
+                                <p>وضوح، انسجام و خوانایی پاسخ</p>
+                            </div>
+
+                            <span class="metric-score" id="readability-score">
+                                100%
+                            </span>
+                        </article>
+                    </div>
                 </section>
 
-                <!-- Expected Answer -->
-                <section class="evaluation-section expected-section">
-                    <h3 class="section-title"> پاسخ مورد انتظار </h3>
-                    <p id="expected-answer">
-                        اگر دانشجو در دوره کارشناسی پیوسته ۳ نیمسال
-                        متوالی یا متناوب مشروط شود، از ادامه تحصیل
-                        محروم می‌شود.
-                    </p>
+                <!-- Final Score -->
+                <section class="evaluation-card final-score-card">
+
+                    <div class="final-score-icon">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+
+                    <div class="final-score-info">
+                        <h2>اعتبار کلی پاسخ چت‌بات</h2>
+                        <p>میانگین امتیاز معیارهای قابل ارزیابی</p>
+                    </div>
+
+                    <div class="final-score-value" id="total-score">
+                        100%
+                    </div>
+
                 </section>
+            </main>
 
-                <!-- Chatbot Answer -->
-                <section class="evaluation-section chatbot-section">
-                    <h3 class="section-title"> پاسخ چت‌بات </h3>
+            <!-- Right Side: Questions List -->
+            <aside class="questions-panel">
+                <div class="questions-header">
+                    <div>
+                        <h2>لیست سؤالات</h2>
+                        <p>برای ارزیابی، یک سؤال را انتخاب کنید</p>
+                    </div>
 
-                    <p id="chatbot-answer">
-                        چنانچه دانشجو در دوره کارشناسی پیوسته ۳ نیمسال
-                        اعم از متوالی یا متناوب مشروط شود، از ادامه
-                        تحصیل محروم می‌شود.
-                    </p>
-                </section>
-            </article>
+                    <span class="questions-count">
+                        {{ questions|length }}
+                    </span>
 
-
-            <!-- Evaluation Metrics -->
-            <section class="evaluation-card metrics-card">
-                <div class="card-heading">
-                    <i class="fa-solid fa-list-check"></i>
-                    <h2>معیارهای ارزیابی</h2>
                 </div>
 
-                <div class="metrics-grid">
-                    <article class="metric-item" id="correctness">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-bullseye"></i>
-                        </div>
 
-                        <div class="metric-info">
-                            <h3>صحت پاسخ</h3>
-                            <p>میزان درستی اطلاعات ارائه‌شده</p>
-                        </div>
+                <div class="questions-list">
+                    {% for item in questions %}
+                        <button type="button" class="question-item" data-id="{{ item.id }}">
 
-                        <span class="metric-score" id="correctness-score">
-                            100%
-                        </span>
-                    </article>
+                            <span class="question-number">
+                                {{ "%02d"|format(item.id) }}
+                            </span>
 
-                    <article class="metric-item" id="relevance">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-link"></i>
-                        </div>
+                            <span class="question-text">
+                                {{ item.question }}
+                            </span>
 
-                        <div class="metric-info">
-                            <h3>ارتباط پاسخ با سؤال</h3>
-                            <p>میزان ارتباط پاسخ با درخواست کاربر</p>
-                        </div>
+                            <i class="fa-solid fa-chevron-left question-arrow"></i>
 
-                        <span class="metric-score" id="relevance-score">
-                            100%
-                        </span>
-                    </article>
-
-                    <article class="metric-item" id="completeness">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-list-check"></i>
-                        </div>
-
-                        <div class="metric-info">
-                            <h3>کامل بودن پاسخ</h3>
-                            <p>میزان پوشش نکات مورد انتظار</p>
-                        </div>
-
-                        <span class="metric-score" id="completeness-score">
-                            100%
-                        </span>
-                    </article>
-
-                    <article class="metric-item" id="faithfulness">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-file-shield"></i>
-                        </div>
-
-                        <div class="metric-info">
-                            <h3>وفاداری به مستندات</h3>
-                            <p>میزان انطباق پاسخ با منابع معتبر</p>
-                        </div>
-
-                        <span class="metric-score" id="faithfulness-score">
-                            100%
-                        </span>
-                    </article>
-
-                    <article class="metric-item" id="hallucination-resistance">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-
-                        <div class="metric-info">
-                            <h3>مقابله با توهم</h3>
-                            <p>پرهیز از تولید اطلاعات نادرست</p>
-                        </div>
-
-                        <span class="metric-score" id="hallucination-score">
-                            100%
-                        </span>
-                    </article>
-
-                    <article class="metric-item" id="out-of-scope">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-filter-circle-xmark"></i>
-                        </div>
-
-                        <div class="metric-info">
-                            <h3>مدیریت سؤالات خارج از حوزه</h3>
-                            <p>تشخیص سؤالات خارج از محدوده دانش</p>
-                        </div>
-
-                        <span class="metric-score" id="out-of-scope-score">
-                            100%
-                        </span>
-                    </article>
-
-                    <article class="metric-item" id="complex-question">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-brain"></i>
-                        </div>
-
-                        <div class="metric-info">
-                            <h3>درک سؤالات چندبخشی و مبهم</h3>
-                            <p>توانایی تحلیل سؤالات پیچیده</p>
-                        </div>
-
-                        <span class="metric-score" id="complex-question-score">
-                            100%
-                        </span>
-                    </article>
-
-                    <article class="metric-item" id="memory-performance">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-memory"></i>
-                        </div>
-
-                        <div class="metric-info">
-                            <h3>عملکرد حافظه</h3>
-                            <p>میزان استفاده صحیح از اطلاعات قبلی</p>
-                        </div>
-
-                        <span class="metric-score" id="memory-score">
-                            100%
-                        </span>
-                    </article>
-
-                    <article class="metric-item" id="missing-information">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-circle-info"></i>
-                        </div>
-
-                        <div class="metric-info">
-                            <h3>مدیریت اطلاعات ناموجود</h3>
-                            <p>تشخیص و اعلام نبود اطلاعات کافی</p>
-                        </div>
-
-                        <span class="metric-score" id="missing-information-score">
-                            100%
-                        </span>
-                    </article>
-
-                    <article class="metric-item" id="readability">
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </div>
-
-                        <div class="metric-info">
-                            <h3>کیفیت نگارش و خوانایی</h3>
-                            <p>وضوح، انسجام و خوانایی پاسخ</p>
-                        </div>
-
-                        <span class="metric-score" id="readability-score">
-                            100%
-                        </span>
-                    </article>
+                        </button>
+                    {% endfor %}
                 </div>
-            </section>
-
-            <!-- Final Score -->
-            <section class="evaluation-card final-score-card">
-
-                <div class="final-score-icon">
-                    <i class="fa-solid fa-award"></i>
-                </div>
-
-                <div class="final-score-info">
-                    <h2>اعتبار کلی پاسخ چت‌بات</h2>
-                    <p>میانگین امتیاز معیارهای قابل ارزیابی</p>
-                </div>
-
-                <div class="final-score-value" id="total-score">
-                    100%
-                </div>
-
-            </section>
-        </main>
+            </aside>
+        </div>
     </div>
+    <script src="{{ url_for('static', filename='js/evaluation.js') }}"></script>
 </body>
 </html>

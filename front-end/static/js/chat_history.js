@@ -315,5 +315,6 @@ conversationTitles.addEventListener("click", function(event) {
 
     loadConversation(conversationId);
 });
+evaluationButton.addEventListener("click", () => { window.location.href = "/evaluation"; });
 //---------------
 displayConversationTitles();

@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -14,25 +15,26 @@ body {
     line-height: 1.8;
 }
 
+/* Main Page */
+
 .evaluation-page {
     width: 100%;
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 0 22px;
+    max-width: 1500px;
+    margin: 30px auto;
+    padding: 0 28px;
 }
+
+/* Header */
 
 .evaluation-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    padding: 25px 28px;
+    padding: 25px 30px;
     margin-bottom: 24px;
-
     background: #ffffff;
     border: 1px solid #e9edf4;
     border-radius: 16px;
-
     box-shadow: 0 4px 18px rgba(30, 45, 70, 0.04);
 }
 
@@ -40,9 +42,7 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-
     margin-bottom: 7px;
-
     color: #71809a;
     font-size: 13px;
     font-weight: 500;
@@ -53,70 +53,239 @@ body {
 }
 
 .conversation-info h1 {
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 750;
     color: #26354d;
 }
 
 .header-icon {
-    width: 52px;
-    height: 52px;
-
+    width: 54px;
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #eef1ff;
     color: #6279df;
-
     border-radius: 14px;
     font-size: 23px;
 }
+
+/* Evaluation Layout */
+
+.evaluation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 26px;
+    align-items: start;
+    direction: ltr;
+    margin-top: 25px;
+}
+
+/* Questions Panel */
+
+.questions-panel {
+    direction: rtl;
+    background: #ffffff;
+    border: 1px solid #e8ebf0;
+    border-radius: 18px;
+    padding: 22px;
+    position: sticky;
+    top: 20px;
+    height: calc(100vh - 150px);
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+}
+
+.questions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f4;
+    margin-bottom: 16px;
+}
+
+.questions-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #202938;
+    margin: 0 0 7px;
+}
+
+.questions-header p {
+    font-size: 13px;
+    color: #8a94a4;
+    margin: 0;
+}
+
+.questions-count {
+    min-width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Questions List */
+
+.questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 3px 3px 5px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.questions-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.questions-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.question-item {
+    width: 100%;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.question-item:hover {
+    background: #f7f8ff;
+    border-color: #c7d2fe;
+    transform: translateX(-3px);
+}
+
+.question-number {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f1f3f7;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.question-text {
+    flex: 1;
+    min-width: 0;
+    color: #384354;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.9;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.question-arrow {
+    flex-shrink: 0;
+    color: #a0a9b7;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.question-item:hover .question-arrow {
+    color: #4f46e5;
+}
+
+/* Selected Question */
+
+.question-item.active {
+    background: #eef2ff;
+    border-color: #818cf8;
+    box-shadow: 0 3px 12px rgba(79, 70, 229, 0.08);
+}
+
+.question-item.active .question-number {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.question-item.active .question-text {
+    color: #3730a3;
+    font-weight: 700;
+}
+
+.question-item.active .question-arrow {
+    color: #4f46e5;
+}
+
+/* Report Section */
+
+#evaluation-results {
+    direction: rtl;
+    min-width: 0;
+}
+
+/* Evaluation Cards */
 
 .evaluation-card {
     background: #ffffff;
     border: 1px solid #e9edf4;
     border-radius: 16px;
-
-    padding: 25px;
+    padding: 28px;
     margin-bottom: 22px;
-
     box-shadow: 0 4px 18px rgba(30, 45, 70, 0.035);
 }
 
 .card-heading {
     display: flex;
     align-items: center;
-    gap: 11px;
-
-    margin-bottom: 22px;
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
 .card-heading > i {
-    width: 38px;
-    height: 38px;
-
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #eef1ff;
     color: #6279df;
-
     border-radius: 11px;
-    font-size: 16px;
+    font-size: 17px;
 }
 
 .card-heading h2 {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 750;
     color: #29374e;
 }
 
-.evaluation-section {
-    padding: 19px 21px;
-    margin-bottom: 15px;
+/* Question and Answer Sections */
 
+.evaluation-section {
+    padding: 22px 24px;
+    margin-bottom: 17px;
     border-radius: 12px;
     border: 1px solid transparent;
 }
@@ -128,17 +297,15 @@ body {
 .section-title {
     display: flex;
     align-items: center;
-    gap: 9px;
-
-    margin-bottom: 10px;
-
+    gap: 10px;
+    margin-bottom: 12px;
     font-size: 17px;
     font-weight: 750;
 }
 
 .evaluation-section p {
     font-size: 15px;
-    line-height: 2.1;
+    line-height: 2.2;
     color: #46546b;
     text-align: justify;
 }
@@ -170,24 +337,23 @@ body {
     color: #bd842f;
 }
 
+/* Evaluation Metrics */
+
 .metrics-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
 }
 
 .metric-item {
     display: flex;
     align-items: center;
-    gap: 13px;
-
+    gap: 14px;
     min-width: 0;
-    padding: 17px;
-
+    padding: 19px;
     background: #fafbfe;
     border: 1px solid #edf0f5;
     border-radius: 12px;
-
     transition: all 0.2s ease;
 }
 
@@ -199,19 +365,16 @@ body {
 }
 
 .metric-icon {
-    width: 43px;
-    height: 43px;
+    width: 45px;
+    height: 45px;
     flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #edf1ff;
     color: #647ce0;
-
     border-radius: 12px;
-    font-size: 17px;
+    font-size: 18px;
 }
 
 .metric-info {
@@ -220,8 +383,7 @@ body {
 }
 
 .metric-info h3 {
-    margin-bottom: 3px;
-
+    margin-bottom: 4px;
     font-size: 15px;
     font-weight: 750;
     color: #344158;
@@ -230,44 +392,39 @@ body {
 .metric-info p {
     font-size: 13px;
     color: #8994a6;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 .metric-score {
     flex-shrink: 0;
-
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     color: #26976a;
-
     direction: ltr;
 }
+
+/* Final Score */
 
 .final-score-card {
     display: flex;
     align-items: center;
-    gap: 17px;
-
-    padding: 24px 27px;
-
+    gap: 18px;
+    padding: 26px 30px;
     border-color: #dfe9ff;
     background: linear-gradient(120deg, #ffffff, #f6f8ff);
 }
 
 .final-score-icon {
-    width: 54px;
-    height: 54px;
+    width: 56px;
+    height: 56px;
     flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #e9eeff;
     color: #5e77dc;
-
     border-radius: 15px;
-    font-size: 24px;
+    font-size: 25px;
 }
 
 .final-score-info {
@@ -276,68 +433,112 @@ body {
 
 .final-score-info h2 {
     margin-bottom: 4px;
-
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 800;
     color: #29374e;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-    'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 .final-score-info p {
-    font-size: 12px;
+    font-size: 13px;
     color: #8792a5;
 }
 
 .final-score-value {
-    font-size: 29px;
+    font-size: 30px;
     font-weight: 850;
     color: #27966a;
-
     direction: ltr;
 }
 
-@media (max-width: 750px) {
+/* Responsive - Tablet */
+
+@media (max-width: 1100px) {
     .evaluation-page {
-        margin: 20px auto;
-        padding: 0 14px;
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    .evaluation-layout {
+        grid-template-columns: minmax(0, 1fr) 350px;
+        gap: 18px;
+    }
+
+    .evaluation-card {
+        padding: 22px;
     }
 
     .metrics-grid {
         grid-template-columns: 1fr;
     }
+}
 
-    .evaluation-card {
-        padding: 19px;
+/* Responsive - Mobile */
+
+@media (max-width: 850px) {
+    .evaluation-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .questions-panel {
+        position: relative;
+        top: 0;
+        height: 350px;
+        min-height: 0;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .evaluation-page {
+        margin: 20px auto;
+        padding: 0 12px;
     }
 
     .evaluation-header {
-        padding: 20px;
+        padding: 18px;
     }
 
     .conversation-info h1 {
         font-size: 17px;
     }
 
-    .metric-item {
-        padding: 14px;
-    }
-}
-
-
-@media (max-width: 450px) {
-
-    .evaluation-page {
-        padding: 0 10px;
-    }
-
     .evaluation-card {
-        padding: 15px;
+        padding: 17px;
     }
 
     .evaluation-section {
+        padding: 16px;
+    }
+
+    .evaluation-section p {
+        font-size: 14px;
+    }
+
+    .questions-panel {
         padding: 15px;
+        height: 320px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-item {
+        padding: 15px;
+    }
+
+    .final-score-card {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 400px) {
+    .evaluation-page {
+        padding: 0 9px;
     }
 
     .header-icon {
@@ -353,11 +554,11 @@ body {
     }
 
     .metric-info h3 {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .metric-info p {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .metric-score {
@@ -365,6 +566,7 @@ body {
     }
 
     .final-score-value {
-        font-size: 23px;
+        font-size: 24px;
     }
 }
+

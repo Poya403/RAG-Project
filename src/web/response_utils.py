@@ -5,10 +5,12 @@ from ..chat_memory import get_student_memory
 
 def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id):
     # Retrieve student memory
-    student_memory = get_student_memory(
-        db_chat_dir,
-        conversation_id
-    )
+    # student_memory = get_student_memory(
+    #     db_chat_dir,
+    #     conversation_id
+    # )
+
+    student_memory = {}
 
     answer_generator = answer_question(
         question=question,
