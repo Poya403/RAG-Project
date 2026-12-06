@@ -74,11 +74,12 @@ body {
 
 .evaluation-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 500px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 26px;
     align-items: start;
     direction: rtl;
     margin-top: 25px;
+    transition: grid-template-columns 0.3s ease;
 }
 
 /* Questions Panel */
@@ -97,6 +98,24 @@ body {
     flex-direction: column;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+}
+
+/* Evaluation Results */
+
+#evaluation-results {
+    display: none;
+    direction: rtl;
+    min-width: 0;
+}
+
+/* After Selecting a Question */
+
+.evaluation-layout.has-selection {
+    grid-template-columns: minmax(0, 1fr) 970px;
+}
+
+.evaluation-layout.has-selection #evaluation-results {
+    display: block;
 }
 
 .questions-header {
@@ -570,3 +589,19 @@ body {
     }
 }
 
+@media (max-width: 768px) {
+
+    .evaluation-layout.has-selection {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .questions-panel {
+        position: static;
+        height: 350px;
+        min-height: 350px;
+    }
+
+    #evaluation-results {
+        width: 100%;
+    }
+}

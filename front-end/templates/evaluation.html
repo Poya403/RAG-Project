@@ -18,7 +18,7 @@
                 </span>
 
                 <h1 id="conversation-title">
-                   برای متداول ترین سوالات
+                     متداول ترین سوالات
                 </h1>
             </div>
 
@@ -29,6 +29,44 @@
         </header>
 
         <div class="evaluation-layout">
+            <!-- Right Side: Questions List -->
+            <aside class="questions-panel">
+                <div class="questions-header">
+                    <div>
+                        <h2>لیست سؤالات</h2>
+                        <p>برای ارزیابی، یک سؤال را انتخاب کنید</p>
+                    </div>
+
+                    <span class="questions-count">
+                        {{ questions|length }}
+                    </span>
+
+                </div>
+
+
+                <div class="questions-list">
+                    {% for item in questions %}
+                        <button type="button" 
+                            class="question-item" 
+                            data-id="{{ item.id }}"
+                            data-expected="{{ item.expected_answer }}"
+                            data-actual="{{ item.actual_answer }}">
+
+                            <span class="question-number">
+                                {{ "%02d"|format(item.id) }}
+                            </span>
+
+                            <span class="question-text">
+                                {{ item.question }}
+                            </span>
+
+                            <i class="fa-solid fa-chevron-left question-arrow"></i>
+
+                        </button>
+                    {% endfor %}
+                </div>
+            </aside>
+
             <main id="evaluation-results">
                 <!-- Question and Answers -->
                 <article class="evaluation-card conversation-card">
@@ -235,45 +273,7 @@
                     </div>
 
                 </section>
-            </main>
-
-             <!-- Right Side: Questions List -->
-            <aside class="questions-panel">
-                <div class="questions-header">
-                    <div>
-                        <h2>لیست سؤالات</h2>
-                        <p>برای ارزیابی، یک سؤال را انتخاب کنید</p>
-                    </div>
-
-                    <span class="questions-count">
-                        {{ questions|length }}
-                    </span>
-
-                </div>
-
-
-                <div class="questions-list">
-                    {% for item in questions %}
-                        <button type="button" 
-                            class="question-item" 
-                            data-id="{{ item.id }}"
-                            data-expected="{{ item.expected_answer }}"
-                            data-actual="{{ item.actual_answer }}">
-
-                            <span class="question-number">
-                                {{ "%02d"|format(item.id) }}
-                            </span>
-
-                            <span class="question-text">
-                                {{ item.question }}
-                            </span>
-
-                            <i class="fa-solid fa-chevron-left question-arrow"></i>
-
-                        </button>
-                    {% endfor %}
-                </div>
-            </aside>
+            </main>      
         </div>
     </div>
     <script src="{{ url_for('static', filename='js/evaluation.js') }}"></script>
