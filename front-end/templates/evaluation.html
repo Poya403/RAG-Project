@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ارزیابی پاسخ چت‌بات</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/evaluation.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="evaluation-page">
+        <!-- Conversation Header -->
+        <header class="evaluation-header">
+            <div class="conversation-info">
+                <span class="header-label">
+                    <i class="fa-solid fa-chart-line"></i>
+                    گزارش ارزیابی چت بات
+                </span>
+
+                <h1 id="conversation-title">
+                     متداول ترین سوالات
+                </h1>
+            </div>
+
+            <div class="header-icon">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+
+        </header>
+
+        <div class="evaluation-layout">
+            <!-- Right Side: Questions List -->
+            <aside class="questions-panel">
+                <div class="questions-header">
+                    <div>
+                        <h2>لیست سؤالات</h2>
+                        <p>برای ارزیابی، یک سؤال را انتخاب کنید</p>
+                    </div>
+
+                    <span class="questions-count">
+                        {{ questions|length }}
+                    </span>
+
+                </div>
+
+
+                <div class="questions-list">
+                    {% for item in questions %}
+                        <button type="button" 
+                            class="question-item" 
+                            data-id="{{ item.id }}"
+                            data-expected="{{ item.expected_answer }}"
+                            data-actual="{{ item.actual_answer }}">
+
+                            <span class="question-number">
+                                {{ "%02d"|format(item.id) }}
+                            </span>
+
+                            <span class="question-text">
+                                {{ item.question }}
+                            </span>
+
+                            <i class="fa-solid fa-chevron-left question-arrow"></i>
+
+                        </button>
+                    {% endfor %}
+                </div>
+            </aside>
+
+            <main id="evaluation-results">
+                <!-- Question and Answers -->
+                <article class="evaluation-card conversation-card">
+
+                    <div class="card-heading">
+                        <i class="fa-solid fa-comments"></i>
+                        <h2>بررسی پاسخ چت‌بات</h2>
+                    </div>
+
+                    <!-- Question -->
+                    <section class="evaluation-section question-section">
+                        <h3 class="section-title"> سؤال </h3>
+                        <p id="question-content"> بر روی یک سوال کلیک کنید. </p>
+                    </section>
+
+                    <!-- Expected Answer -->
+                    <section class="evaluation-section expected-section">
+                        <h3 class="section-title"> پاسخ مورد انتظار </h3>
+                        <p id="expected-answer"> </p>
+                    </section>
+
+                    <!-- Chatbot Answer -->
+                    <section class="evaluation-section chatbot-section">
+                        <h3 class="section-title"> پاسخ چت‌بات </h3>
+                        <p id="chatbot-answer"> </p>
+                    </section>
+                </article>
+
+                <div class="evaluation-actions">
+                    <button type="button" id="evaluate-question-btn"> ارزیابی این سؤال</button>
+                </div>
+
+                <p id="evaluation-progress"></p>
+                <!-- Evaluation Metrics -->
+                <section class="evaluation-card metrics-card">
+                    <div class="card-heading">
+                        <i class="fa-solid fa-list-check"></i>
+                        <h2>معیارهای ارزیابی</h2>
+                    </div>
+
+                    <div class="metrics-grid" id="metrics-grid"></div>
+                </section>
+
+                <!-- Final Score -->
+                <section class="evaluation-card final-score-card">
+
+                    <div class="final-score-icon">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+
+                    <div class="final-score-info">
+                        <h2>اعتبار کلی پاسخ چت‌بات</h2>
+                        <p>میانگین امتیاز معیارهای قابل ارزیابی</p>
+                    </div>
+
+                    <div class="final-score-value" id="total-score">--</div>
+                </section>
+            </main>      
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/evaluation_metrics.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/evaluation.js') }}"></script>
+</body>
+</html>

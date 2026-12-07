@@ -1,12 +1,22 @@
 from pathlib import Path
+import json
 from flask import Flask, render_template, request, jsonify, Response
-from src.rag_pipeline import answer_question
+from src.chat_database import *
+from src.chat_memory import *
+from src.web.response_utils import generate_answer
+from src.chat_memory import get_student_memory
+from src.evaluation.automatic_evaluator import run_evaluation
+from src.evaluation.calculate_metrics import calculate_metrics
 
-# Define project paths
 BASE_DIR = Path(__file__).resolve().parent
-DB_DIR = BASE_DIR / "data" / "vector_db"
+DB_DIR = BASE_DIR / "data" / "chat_history.db"
+DB_VC_DIR = BASE_DIR / "data" / "vector_db"
+RESULTS_FILE = BASE_DIR / "data" / "evaluation" / "evaluation_results.json"
+SCORES_FILE = BASE_DIR / "src" / "evaluation" / "automatic_scores.json"
 
-# Create Flask application
+# Initialize chat history database
+initialize_database(DB_DIR)
+
 app = Flask(
     __name__,
     template_folder="Front-end/templates",
@@ -19,27 +29,195 @@ def index():
 
 @app.route("/ask", methods=["POST"])
 def ask():
-    data = request.get_json()
-
-    question = data.get("question", "").strip()
-
-    if not question:
-        return jsonify({"error": "Please enter a question."}), 400
-
     try:
-        answer_generator = answer_question(
+        data = request.get_json()
+
+        question = data.get("question", "").strip()
+        conversation_id = data.get("conversation_id")
+
+        # Validate Question
+        if not question:
+            return jsonify({"error": "Please enter a question."}), 400
+        
+        if len(question) > 2000:
+            return jsonify({"error": "Question must not exceed 2000 characters."}), 400
+        
+        # Validate conversation ID
+        if conversation_id is None:
+            return jsonify({"error": "Conversation ID is required"}), 400
+    
+        # Save user question
+        save_message(
+            DATABASE_PATH=DB_DIR,
+            conversation_id=conversation_id,
+            role="user",
+            content=question
+        )
+
+        response_stream = generate_answer(
             question=question,
-            db_dir=DB_DIR,
-            top_k=2
+            db_vector_dir=DB_VC_DIR,
+            db_chat_dir=DB_DIR,
+            conversation_id=conversation_id
         )
 
         return Response(
-            answer_generator,
-            content_type="text/plain; charset=utf-8"
+            response_stream,
+            content_type="application/x-ndjson; charset=utf-8"
         )
 
     except Exception as error:
         return jsonify({"error": str(error)}), 500
 
+@app.route("/conversations", methods=["GET"])
+def getConversations():
+    try:
+        conversations = get_conversations(DB_DIR)
+
+        return jsonify(conversations)
+    
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+
+@app.route("/addConversation", methods=["POST"])
+def addConversation():
+    try:
+        conversation_id = create_conversation(DB_DIR)
+
+        return jsonify({
+            "message": "Conversation was created successfully.",
+            "conversation_id": conversation_id
+        })
+    
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+
+@app.route("/deleteConversation", methods=["DELETE"])
+def deleteConversation():
+    try:
+        data = request.get_json()
+        conversation_id = data.get("conversation_id")
+
+        if not conversation_id:
+            return jsonify({"error": "Conversation ID is required."}), 400
+
+        deleted = delete_conversation(DB_DIR, conversation_id)
+
+        if not deleted:
+            return jsonify({"error": "Conversation not found."}), 404
+
+        return jsonify({
+            "message": "Conversation was deleted successfully.",
+            "conversation_id": conversation_id
+        })
+
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+
+@app.route("/renameConversation", methods=["PUT"])
+def renameConversation():
+    try:
+        data = request.get_json()
+
+        conversation_id = data.get("conversation_id")
+        new_title = data.get("new_title", "").strip()
+
+        if not conversation_id:
+            return jsonify({"error": "Conversation ID is required."}), 400
+
+        if not new_title:
+            return jsonify({"error": "New title is required."}), 400
+
+        renamed = rename_conversation(DB_DIR, conversation_id, new_title)
+
+        if not renamed:
+            return jsonify({"error": "Conversation not found."}), 404
+
+        return jsonify({
+            "message": "Conversation renamed successfully.",
+            "conversation_id": conversation_id,
+            "new_title": new_title
+        })
+
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+
+@app.route("/conversations/<int:conversation_id>", methods=["GET"])
+def load_conversation(conversation_id):
+    try:
+        conversation = get_conversation(DB_DIR, conversation_id)
+
+        if conversation is None:
+            return jsonify({"error": "Conversation not found"}), 404
+        
+        return jsonify(conversation), 200
+    
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+
+@app.route("/conversations/<int:conversation_id>/memory", methods=["POST"])
+def toggle_conversation_memory(conversation_id):
+    try:
+        memory_saved = toggle_memory_saved(DB_DIR, conversation_id)
+
+        if memory_saved is None:
+            return jsonify({
+                "error": "Conversation not found"
+            }), 404
+
+        return jsonify({
+            "memory_saved": memory_saved
+        }), 200
+
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+
+@app.route("/evaluation")
+def evaluation_page():
+    with open(RESULTS_FILE, "r", encoding="utf-8") as file:
+        questions = json.load(file)
+
+    return render_template("evaluation.html", questions=questions)
+
+@app.route("/api/evaluation/run/<int:question_id>", methods=["POST"])
+def start_automatic_evaluation(question_id):
+    try:
+        result = run_evaluation(question_id)
+
+        return jsonify({"success": True, "data": result})
+
+    except Exception as error:
+        return jsonify({ "success": False, "error": str(error) }), 500
+
+@app.route("/api/evaluation/metrics", methods=["GET"])
+def get_evaluation_metrics():
+    try:
+        calculate_metrics()
+
+        report_file = (BASE_DIR / "src" / "evaluation" / "metrics_report.json")
+
+        with open(report_file, "r", encoding="utf-8") as file:
+            report = json.load(file)
+
+        return jsonify({"success": True,  "data": report})
+
+    except Exception as error:
+        return jsonify({"success": False, "error": str(error)}), 500
+
+@app.route("/api/evaluation/results", methods=["GET"])
+def get_evaluation_results():
+    try:
+        if not SCORES_FILE.exists():
+            return jsonify({"success": True, "data": []})
+
+        with open(SCORES_FILE, "r", encoding="utf-8") as file:
+            results = json.load(file)
+
+        return jsonify({"success": True, "data": results})
+
+    except Exception as error:
+        return jsonify({"success": False, "error": str(error)}), 500
+    
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True,use_reloader=False)
+

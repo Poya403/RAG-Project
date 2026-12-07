@@ -6,11 +6,24 @@
     <title>Student RAG</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/send_request.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/rename_modal.css') }}">
     <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
     <div id="Chat">
+        <div id="chat-title-box">
+            <div id="chat-title">
+                <span id="conversation-title">گفت‌وگوی جدید</span>
+            </div>
+
+            <button id="toggle-memory-button">
+                <i class="fa-regular fa-bookmark"></i>
+                <span>ذخیره در حافظه</span>
+            </button>
+
+        </div>
+
         <div id="chat-content">
             <p id="welcome-msg">دانشجو عزیز ، چطور میتوانم کمکتان کنم؟</p> 
             <div id="chat-messages"></div>  
@@ -29,8 +42,40 @@
 
     <div id="ChatHistory">
         <h1>سامانه پرسش و پاسخ هوشمند دانشجویان</h1>
+        <button id="new-chat-button">
+            <span>گفت‌وگوی جدید</span>
+            <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+
+        <button id="run-auto-evaluation"> ارزیابی خودکار </button>
+
+        <div id="history">
+            <h2 id="history-msg">تاریخچه گفت و گو ها</h2>
+            <div id="conversation-titles"></div>
+        </div>
     </div>
 
+    <div id="rename-modal" class="modal">
+        <div class="modal-content">
+            <h3>تغییر عنوان گفت و گو</h3>
+
+            <input
+                type="text"
+                id="new-title"
+                placeholder="... عنوان جدید را وارد کنید"
+            >
+
+            <div class="modal-actions">
+                <button id="confirm-rename">ویرایش</button>
+                <button id="cancel-rename">لغو</button>
+            </div>
+
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/variables.js') }}"></script>
     <script src="{{ url_for('static', filename='js/resize_window.js') }}"></script>
     <script src="{{ url_for('static', filename='js/send_request.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chat_history.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/memory_chat.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modal_controller.js') }}"></script>
 </body>

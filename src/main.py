@@ -35,7 +35,7 @@ def main():
             print("The embedding production phase was successfull.")
 
             create_vector_db.create_vector_db(output_embeddings, vector_db_dir)
-            print("The information was stored in the vector database.")
+            print("The information was stored in the vector database.")    
         else:
             print("Warning: No text was extracted.")
 

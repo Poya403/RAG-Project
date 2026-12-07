@@ -1,28 +1,63 @@
+let isProcessing = false;
 
-const chat = document.getElementById("Chat");
-const chatContent = document.getElementById("chat-content");
-
-const questionInput = document.getElementById("question-input");
-const sendButton = document.getElementById("send-button");
-const chatMessages = document.getElementById("chat-messages");
-const welcomeMessage = document.getElementById("welcome-msg");
-
+// Update send button state
+function updateSendButton() {
+    sendButton.disabled =
+        questionInput.value.trim() === "" || isProcessing;
+}
+// Update button when input changes
+questionInput.addEventListener("input", updateSendButton);
 
 // Auto scroll to latest message
 function scrollToBottom() {
     chatContent.scrollTop = chatContent.scrollHeight;
 }
 
+// Display retrieved sources
+function displaySources(sources) {
+    if (!sources || sources.length === 0)  return;
+
+    // Create sources container
+    const sourcesContainer = document.createElement("div");
+    sourcesContainer.className = "sources-container";
+
+    // Create sources title
+    const sourcesTitle = document.createElement("h3");
+    sourcesTitle.textContent = "مستندات مرتبط با پاسخ";
+
+    sourcesContainer.appendChild(sourcesTitle);
+
+    // Display each retrieved chunk
+    sources.forEach((source, index) => {
+        const sourceElement = document.createElement("div");
+        sourceElement.className = "source-item";
+
+        const sourceTitle = document.createElement("h4");
+        sourceTitle.textContent = `مستند ${index + 1}`;
+
+        const sourceText = document.createElement("p");
+        sourceText.textContent = source;
+
+        sourceElement.appendChild(sourceTitle);
+        sourceElement.appendChild(sourceText);
+
+        sourcesContainer.appendChild(sourceElement);
+    });
+
+    chatMessages.appendChild(sourcesContainer);
+
+    scrollToBottom();
+}
 
 // Send question to Flask
 async function askQuestion() {
-
     const question = questionInput.value.trim();
 
     // Check empty question
-    if (!question) {
-        return;
-    }
+    if (!question || isProcessing) return;
+
+    isProcessing = true;
+    updateSendButton();
 
     // Change chat layout
     chat.classList.add("chat-started");
@@ -54,6 +89,10 @@ async function askQuestion() {
     sendButton.disabled = true;
 
     try {
+        // Create a new conversation if none exists
+        if (currentConversationId === null) {
+            await addConversation();
+        }
 
         // Send question to Flask
         const response = await fetch("/ask", {
@@ -62,7 +101,8 @@ async function askQuestion() {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                question: question
+                question: question,
+                conversation_id: currentConversationId
             })
         });
 
@@ -76,57 +116,70 @@ async function askQuestion() {
         const reader = response.body.getReader();
         const decoder = new TextDecoder("utf-8");
 
-        // Clear loading message
+        let retrievedSources = [];
+        let buffer = "";
+
         answerElement.textContent = "";
 
-        while (true) {
+        function processLine(line) {
+            if (!line.trim()) {
+                return;
+            }
 
-            const { value, done } = await reader.read();
+            const event = JSON.parse(line);
+
+            if (event.type === "sources") {
+                retrievedSources = event.sources;
+            }
+
+            else if (event.type === "token") {
+                answerElement.textContent += event.content;
+                scrollToBottom();
+            }
+        }
+
+        while (true) {
+            const {value, done} = await reader.read();
 
             if (done) break;
 
-            const token = decoder.decode(value, {
-                stream: true
-            });
+            buffer += decoder.decode(value, {stream: true});
 
-            answerElement.textContent += token;
+            const lines = buffer.split("\n");
 
-            // Auto scroll during streaming
-            scrollToBottom();
+            buffer = lines.pop();
+
+            for (const line of lines) processLine(line);
         }
 
-        // Decode remaining characters
-        answerElement.textContent += decoder.decode();
+        buffer += decoder.decode();
 
+        if (buffer.trim()) 
+            processLine(buffer);
+
+        displaySources(retrievedSources);
         scrollToBottom();
 
     } catch (error) {
-
         answerElement.textContent = "خطا: " + error.message;
-
         answerElement.classList.add("error-message");
-
         console.error(error);
 
     } finally {
-
-        // Enable send button
-        sendButton.disabled = false;
+        isProcessing = false;
+        updateSendButton();
         questionInput.focus();
-
     }
 }
-
 
 // Connect button to askQuestion
 sendButton.addEventListener("click", askQuestion);
 
-
 // Send question by pressing Enter
 questionInput.addEventListener("keydown", function(event) {
-
     if (event.key === "Enter") {
         askQuestion();
     }
-
 });
+
+updateSendButton();

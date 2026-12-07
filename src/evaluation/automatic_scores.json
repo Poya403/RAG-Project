@@ -1,0 +1,238 @@
+[
+    {
+        "id": 3,
+        "question": "حداکثر تعداد واحد قابل اخذ در بازه تابستان چقدر است؟",
+        "actual_answer": "حداکثر تعداد واحد قابل اخذ در بازه تابستان 6 واحد است.",
+        "review_status": "evaluated",
+        "criteria": {
+            "accuracy": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ دقیقاً با پاسخ مورد انتظار مطابقت دارد."
+            },
+            "relevance": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ مستقیماً به سؤال مطرح شده پاسخ می‌دهد."
+            },
+            "completeness": {
+                "applicable": true,
+                "score": 4,
+                "note": "پاسخ، حداکثر تعداد واحد را ذکر کرده است، اما استثنای دانش‌آموختگی با ۸ واحد را نادیده گرفته است."
+            },
+            "document_fidelity": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ با پاسخ مورد انتظار و نکات کلیدی هم‌خوانی دارد."
+            },
+            "hallucination": {
+                "applicable": true,
+                "score": 5,
+                "note": "هیچ اطلاعات نادرست یا ساختگی در پاسخ وجود ندارد."
+            },
+            "out_of_scope": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "multi_part": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "memory": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "missing_info": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "readability": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به خوبی نوشته شده و قابل فهم است."
+            }
+        },
+        "error": null
+    },
+    {
+        "id": 1,
+        "question": "حداقل تعداد واحدی که دانشجو باید در هر نیمسال تحصیلی انتخاب کند چند واحد است؟",
+        "actual_answer": "حداقل تعداد واحدی که دانشجو باید در هر نیمسال تحصیلی انتخاب کند 12 واحد است.",
+        "review_status": "evaluated",
+        "criteria": {
+            "accuracy": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ دقیقاً با پاسخ مورد انتظار مطابقت دارد."
+            },
+            "relevance": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ مستقیماً به سؤال مطرح شده پاسخ می‌دهد."
+            },
+            "completeness": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ تمام نکات کلیدی ارائه شده را پوشش می‌دهد."
+            },
+            "document_fidelity": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ با پاسخ مرجع و نکات کلیدی سازگار است."
+            },
+            "hallucination": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ هیچ اطلاعات نادرست یا ساختگی ارائه نمی‌دهد."
+            },
+            "out_of_scope": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "multi_part": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "memory": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "missing_info": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "readability": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور واضح و قابل فهم نوشته شده است."
+            }
+        },
+        "error": null
+    },
+    {
+        "id": 2,
+        "question": "حداکثر چند واحد درسی را می‌توان در یک نیمسال تحصیلی انتخاب کرد؟",
+        "actual_answer": "حداکثر 20 واحد درسی در هر نیمسال تحصیلی قابل اخذ است.",
+        "review_status": "evaluated",
+        "criteria": {
+            "accuracy": {
+                "applicable": true,
+                "score": 4,
+                "note": "پاسخ صحیح است اما جزئیات مهم (استثنائات) را ارائه نمی‌دهد."
+            },
+            "relevance": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ مستقیماً به سؤال پاسخ می‌دهد."
+            },
+            "completeness": {
+                "applicable": true,
+                "score": 3,
+                "note": "پاسخ، سقف عادی را ذکر کرده است، اما استثنائات و نکات کلیدی (آیین‌نامه، معدل، کارآموزی) را نادیده گرفته است."
+            },
+            "document_fidelity": {
+                "applicable": true,
+                "score": 4,
+                "note": "پاسخ به طور کلی با پاسخ مرجع مطابقت دارد، اما جزئیات مهم را حذف کرده است."
+            },
+            "hallucination": {
+                "applicable": true,
+                "score": 5,
+                "note": "هیچ اطلاعات ساختگی یا نادرستی ارائه نشده است."
+            },
+            "out_of_scope": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "multi_part": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "memory": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "missing_info": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "readability": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به خوبی نوشته شده و قابل فهم است."
+            }
+        },
+        "error": null
+    },
+    {
+        "id": 18,
+        "question": "چرا انجام کارآموزی در بازه تابستان مورد تأکید دانشگاه قرار گرفته است؟",
+        "actual_answer": "الف) انجام کارآموزی به منظور بالا بردن سطح کیفی و کمی کارآموزی در بازه تابستان تاکید می شود.",
+        "review_status": "evaluated",
+        "criteria": {
+            "accuracy": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ دقیقاً همان هدف را بیان می‌کند که در پاسخ مورد انتظار ذکر شده است."
+            },
+            "relevance": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ مستقیماً به سؤال مطرح شده پاسخ می‌دهد."
+            },
+            "completeness": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ تمام نکات کلیدی را پوشش می‌دهد."
+            },
+            "document_fidelity": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور کامل با پاسخ مورد انتظار و نکات کلیدی مطابقت دارد."
+            },
+            "hallucination": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ هیچ اطلاعات نادرست یا ساختگی ارائه نمی‌دهد."
+            },
+            "out_of_scope": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "multi_part": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "memory": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "missing_info": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "readability": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور واضح و قابل فهم نوشته شده است."
+            }
+        },
+        "error": null
+    }
+]
