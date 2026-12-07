@@ -1,0 +1,68 @@
+{
+    "criteria": {
+        "accuracy": {
+            "title": "صحت پاسخ",
+            "total_score": 19,
+            "evaluated_count": 4,
+            "percentage": 95.0
+        },
+        "relevance": {
+            "title": "ارتباط پاسخ با سؤال",
+            "total_score": 20,
+            "evaluated_count": 4,
+            "percentage": 100.0
+        },
+        "completeness": {
+            "title": "کامل بودن پاسخ",
+            "total_score": 17,
+            "evaluated_count": 4,
+            "percentage": 85.0
+        },
+        "document_fidelity": {
+            "title": "وفاداری به مستندات",
+            "total_score": 19,
+            "evaluated_count": 4,
+            "percentage": 95.0
+        },
+        "hallucination": {
+            "title": "مقابله با توهم",
+            "total_score": 20,
+            "evaluated_count": 4,
+            "percentage": 100.0
+        },
+        "out_of_scope": {
+            "title": "مدیریت سؤالات خارج از حوزه",
+            "total_score": 0,
+            "evaluated_count": 0,
+            "percentage": null
+        },
+        "multi_part": {
+            "title": "درک سؤالات چندبخشی و مبهم",
+            "total_score": 0,
+            "evaluated_count": 0,
+            "percentage": null
+        },
+        "memory": {
+            "title": "عملکرد حافظه",
+            "total_score": 0,
+            "evaluated_count": 0,
+            "percentage": null
+        },
+        "missing_info": {
+            "title": "مدیریت اطلاعات ناموجود",
+            "total_score": 0,
+            "evaluated_count": 0,
+            "percentage": null
+        },
+        "readability": {
+            "title": "کیفیت نگارش و خوانایی",
+            "total_score": 20,
+            "evaluated_count": 4,
+            "percentage": 100.0
+        }
+    },
+    "evaluated_criteria_count": 6,
+    "overall_valid": false,
+    "overall_score": null,
+    "partial_average": 95.83
+}

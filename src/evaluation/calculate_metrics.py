@@ -1,10 +1,9 @@
-
 import json
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
-SCORES_FILE = BASE_DIR / "manual_scores.json"
+SCORES_FILE = BASE_DIR / "automatic_scores.json"
 REPORT_FILE = BASE_DIR / "metrics_report.json"
 
 CRITERIA = {
@@ -22,8 +21,11 @@ CRITERIA = {
 
 
 def calculate_metrics():
-    with open(SCORES_FILE, "r", encoding="utf-8") as file:
-        scores = json.load(file)
+    if SCORES_FILE.exists():
+        with open(SCORES_FILE, "r", encoding="utf-8") as file:
+            scores = json.load(file)
+    else:
+        scores = []
 
     metrics = {}
 
@@ -32,14 +34,20 @@ def calculate_metrics():
         evaluated_count = 0
 
         for item in scores:
-            criterion_data = item["criteria"][criterion]
+            if item.get("review_status") != "evaluated":
+                continue
+
+            criterion_data = item.get("criteria", {}).get(criterion)
+
+            if not criterion_data:
+                continue
 
             if not criterion_data["applicable"]:
                 continue
 
-            score = criterion_data["score"]
+            score = criterion_data.get("score")
 
-            if not isinstance(score, int) or not 0 <= score <= 5:
+            if not isinstance(score, int) or isinstance(score, bool) or not 0 <= score <= 5:
                 raise ValueError(
                     f"Invalid score for question {item['id']}, "
                     f"criterion {criterion}"

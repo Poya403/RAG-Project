@@ -95,7 +95,11 @@
                     </section>
                 </article>
 
+                <div class="evaluation-actions">
+                    <button type="button" id="evaluate-question-btn"> ارزیابی این سؤال</button>
+                </div>
 
+                <p id="evaluation-progress"></p>
                 <!-- Evaluation Metrics -->
                 <section class="evaluation-card metrics-card">
                     <div class="card-heading">
@@ -103,157 +107,7 @@
                         <h2>معیارهای ارزیابی</h2>
                     </div>
 
-                    <div class="metrics-grid">
-                        <article class="metric-item" id="correctness">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-bullseye"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>صحت پاسخ</h3>
-                                <p>میزان درستی اطلاعات ارائه‌شده</p>
-                            </div>
-
-                            <span class="metric-score" id="correctness-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="relevance">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-link"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>ارتباط پاسخ با سؤال</h3>
-                                <p>میزان ارتباط پاسخ با درخواست کاربر</p>
-                            </div>
-
-                            <span class="metric-score" id="relevance-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="completeness">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-list-check"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>کامل بودن پاسخ</h3>
-                                <p>میزان پوشش نکات مورد انتظار</p>
-                            </div>
-
-                            <span class="metric-score" id="completeness-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="faithfulness">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-file-shield"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>وفاداری به مستندات</h3>
-                                <p>میزان انطباق پاسخ با منابع معتبر</p>
-                            </div>
-
-                            <span class="metric-score" id="faithfulness-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="hallucination-resistance">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>مقابله با توهم</h3>
-                                <p>پرهیز از تولید اطلاعات نادرست</p>
-                            </div>
-
-                            <span class="metric-score" id="hallucination-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="out-of-scope">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-filter-circle-xmark"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>مدیریت سؤالات خارج از حوزه</h3>
-                                <p>تشخیص سؤالات خارج از محدوده دانش</p>
-                            </div>
-
-                            <span class="metric-score" id="out-of-scope-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="complex-question">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-brain"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>درک سؤالات چندبخشی و مبهم</h3>
-                                <p>توانایی تحلیل سؤالات پیچیده</p>
-                            </div>
-
-                            <span class="metric-score" id="complex-question-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="memory-performance">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-memory"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>عملکرد حافظه</h3>
-                                <p>میزان استفاده صحیح از اطلاعات قبلی</p>
-                            </div>
-
-                            <span class="metric-score" id="memory-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="missing-information">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-circle-info"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>مدیریت اطلاعات ناموجود</h3>
-                                <p>تشخیص و اعلام نبود اطلاعات کافی</p>
-                            </div>
-
-                            <span class="metric-score" id="missing-information-score">
-                                100%
-                            </span>
-                        </article>
-
-                        <article class="metric-item" id="readability">
-                            <div class="metric-icon">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </div>
-
-                            <div class="metric-info">
-                                <h3>کیفیت نگارش و خوانایی</h3>
-                                <p>وضوح، انسجام و خوانایی پاسخ</p>
-                            </div>
-
-                            <span class="metric-score" id="readability-score">
-                                100%
-                            </span>
-                        </article>
-                    </div>
+                    <div class="metrics-grid" id="metrics-grid"></div>
                 </section>
 
                 <!-- Final Score -->
@@ -268,14 +122,12 @@
                         <p>میانگین امتیاز معیارهای قابل ارزیابی</p>
                     </div>
 
-                    <div class="final-score-value" id="total-score">
-                        100%
-                    </div>
-
+                    <div class="final-score-value" id="total-score">--</div>
                 </section>
             </main>      
         </div>
     </div>
+    <script src="{{ url_for('static', filename='js/evaluation_metrics.js') }}"></script>
     <script src="{{ url_for('static', filename='js/evaluation.js') }}"></script>
 </body>
 </html>
