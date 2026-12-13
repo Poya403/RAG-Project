@@ -24,3 +24,7 @@ data/vector_db/
 data/chat_history.db
 data/chat_history.db-shm
 data/chat_history.db-wal
+data/chat_history_copy.db
+
+# migrate database files
+m.py

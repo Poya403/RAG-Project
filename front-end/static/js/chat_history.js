@@ -30,10 +30,6 @@ async function getConversationMessages(conversationId) {
         }
 
         document.getElementById("conversation-title").textContent = data.title;
-
-        // Update memory state
-        memorySaved = data.memory_saved;
-        updateMemoryButton(memorySaved);
         
         return data.messages;
 
