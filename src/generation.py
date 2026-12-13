@@ -2,6 +2,7 @@ import json
 
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
+from .utils.variables import model
 
 def generate_answer(question, context, student_memory=None):
     student_memory = student_memory or {}
@@ -53,7 +54,7 @@ def generate_answer(question, context, student_memory=None):
    """
 
     data = {
-        "model": "gemma3:4b",
+        "model": model,
         "prompt": prompt,
         "stream": True,
         "keep_alive": "30m",
