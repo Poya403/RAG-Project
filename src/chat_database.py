@@ -286,61 +286,37 @@ def get_conversations(DATABASE_PATH, user_id=DEFAULT_USER_ID):
     return conversations
 
 # Access to tables related to system memory
-def get_conversation_memory(DATABASE_PATH, conversation_id):
+def get_student_memory(DATABASE_PATH, conversation_id):
     connection = get_connection(DATABASE_PATH)
 
     try:
-        rows = connection.execute("""
-            SELECT key, content
-            FROM conversation_memory
-            WHERE conversation_id = ?
-        """, (conversation_id,)).fetchall()
+        # Get user_id from conversation
+        conversation = connection.execute("""
+            SELECT user_id
+            FROM conversations
+            WHERE id = ?
+        """, (conversation_id,)).fetchone()
 
-        return {
-            row["key"]: row["content"]
-            for row in rows
-        }
+        if conversation is None:
+            return {}
 
-    finally:
-        connection.close()
+        user_id = conversation["user_id"]
 
-def get_student_profile(DATABASE_PATH, user_id=DEFAULT_USER_ID):
-    connection = get_connection(DATABASE_PATH)
-
-    try:
+        # Get student profile
         profile = connection.execute("""
             SELECT *
             FROM student_profiles
             WHERE user_id = ?
         """, (user_id,)).fetchone()
 
-        if profile is None:
-            return {}
-
-        return dict(profile)
-
-    finally:
-        connection.close()
-
-def get_academic_state(DATABASE_PATH, user_id=DEFAULT_USER_ID):
-    connection = get_connection(DATABASE_PATH)
-
-    try:
-        state = connection.execute("""
+        # Get academic state
+        academic_state = connection.execute("""
             SELECT *
             FROM student_academic_state
             WHERE user_id = ?
         """, (user_id,)).fetchone()
 
-        return dict(state) if state else {}
-
-    finally:
-        connection.close()
-
-def get_student_grades(DATABASE_PATH, user_id=DEFAULT_USER_ID):
-    connection = get_connection(DATABASE_PATH)
-
-    try:
+        # Get student grades
         grades = connection.execute("""
             SELECT *
             FROM student_grades
@@ -348,10 +324,61 @@ def get_student_grades(DATABASE_PATH, user_id=DEFAULT_USER_ID):
             ORDER BY created_at DESC
         """, (user_id,)).fetchall()
 
-        return [
-            dict(grade)
-            for grade in grades
-        ]
+        # Default profile structure
+        profile_data = {
+            "first_name": None,
+            "last_name": None,
+            "major": None,
+            "degree": None,
+            "university_name": None,
+            "entry_year": None,
+            "interests": [],
+            "skills": [],
+            "goal": None
+        }
+
+        # Fill profile information
+        if profile:
+            profile = dict(profile)
+
+            profile_data.update({
+                key: value
+                for key, value in profile.items()
+                if key in profile_data and value is not None
+            })
+
+            profile_data["interests"] = json.loads(profile_data["interests"] or "[]")
+            profile_data["skills"] = json.loads(profile_data["skills"] or "[]")
+
+        # Default academic state structure
+        academic_state_data = {
+            "current_semester": None,
+            "overall_gpa": None,
+            "academic_year": None,
+            "academic_status": None
+        }
+
+        # Fill academic state information
+        if academic_state:
+            academic_state = dict(academic_state)
+
+            academic_state_data.update({
+                key: value
+                for key, value in academic_state.items()
+                if key in academic_state_data
+            })
+
+        # Convert grades to list of dictionaries
+        grades_data = [dict(grade) for grade in grades]
+
+        # Final memory structure
+        student_memory = {
+            "profile": profile_data,
+            "academic_state": academic_state_data,
+            "student_grades": grades_data
+        }
+
+        return student_memory
 
     finally:
         connection.close()
@@ -360,9 +387,17 @@ def save_student_profile(DATABASE_PATH, user_id=DEFAULT_USER_ID, **profile):
     connection = get_connection(DATABASE_PATH)
 
     try:
-        interests = json.dumps(profile.get("interests", []), ensure_ascii=False)
+        interests = (
+            json.dumps(profile["interests"], ensure_ascii=False)
+            if "interests" in profile and profile["interests"] is not None
+            else None
+        )
 
-        skills = json.dumps(profile.get("skills", []), ensure_ascii=False)
+        skills = (
+            json.dumps(profile["skills"], ensure_ascii=False)
+            if "skills" in profile and profile["skills"] is not None
+            else None
+        )
 
         connection.execute("""
             INSERT INTO student_profiles (
@@ -386,16 +421,21 @@ def save_student_profile(DATABASE_PATH, user_id=DEFAULT_USER_ID, **profile):
                 degree = COALESCE(excluded.degree, degree),
                 university_name = COALESCE(excluded.university_name, university_name),
                 entry_year = COALESCE(excluded.entry_year, entry_year),
+
                 interests = CASE
                     WHEN ? THEN excluded.interests
                     ELSE interests
                 END,
+
                 skills = CASE
                     WHEN ? THEN excluded.skills
                     ELSE skills
                 END,
+
                 goal = COALESCE(excluded.goal, goal),
+
                 updated_at = CURRENT_TIMESTAMP
+
         """, (
             user_id,
             profile.get("first_name"),
@@ -404,9 +444,12 @@ def save_student_profile(DATABASE_PATH, user_id=DEFAULT_USER_ID, **profile):
             profile.get("degree"),
             profile.get("university_name"),
             profile.get("entry_year"),
-            interests,
-            skills,
-            profile.get("goal")
+            interests if interests is not None else "[]",
+            skills if skills is not None else "[]",
+            profile.get("goal"),
+
+            interests is not None,
+            skills is not None
         ))
 
         connection.commit()
@@ -526,26 +569,14 @@ def save_conversation_memory(DATABASE_PATH, conversation_id, key, content):
 
     try:
         connection.execute("""
-            INSERT INTO conversation_memory (
-                conversation_id,
-                key,
-                content
-            )
+            INSERT INTO conversation_memory (conversation_id, key, content)
             VALUES (?, ?, ?)
-
             ON CONFLICT(conversation_id, key)
             DO UPDATE SET
-                content = excluded.content,
-                updated_at = CURRENT_TIMESTAMP
-        """, (
-            conversation_id,
-            key,
-            content
-        ))
+                content = excluded.content
+        """, (conversation_id, key, content))
 
         connection.commit()
-
-        return True
 
     finally:
         connection.close()
