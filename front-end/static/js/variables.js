@@ -13,6 +13,4 @@ const moreButton = document.getElementsByClassName("more-btn");
 const renameModal = document.getElementById("rename-modal");
 const newTitleInput = document.getElementById("new-title");
 
-const memoryToggleButton = document.getElementById("toggle-memory-button");
-
 const evaluationButton = document.getElementById("run-auto-evaluation");

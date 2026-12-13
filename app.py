@@ -155,23 +155,6 @@ def load_conversation(conversation_id):
     except Exception as error:
         return jsonify({"error": str(error)}), 500
 
-@app.route("/conversations/<int:conversation_id>/memory", methods=["POST"])
-def toggle_conversation_memory(conversation_id):
-    try:
-        memory_saved = toggle_memory_saved(DB_DIR, conversation_id)
-
-        if memory_saved is None:
-            return jsonify({
-                "error": "Conversation not found"
-            }), 404
-
-        return jsonify({
-            "memory_saved": memory_saved
-        }), 200
-
-    except Exception as error:
-        return jsonify({"error": str(error)}), 500
-
 @app.route("/evaluation")
 def evaluation_page():
     with open(RESULTS_FILE, "r", encoding="utf-8") as file:

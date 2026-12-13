@@ -227,7 +227,7 @@ def get_conversation(DATABASE_PATH, conversation_id):
     try:
         conversation = connection.execute(
             """
-            SELECT title, memory_saved, user_id
+            SELECT title, user_id
             FROM conversations
             WHERE id = ?
         """, (conversation_id,)).fetchone()
@@ -263,7 +263,6 @@ def get_conversation(DATABASE_PATH, conversation_id):
 
         return {
             "title": conversation["title"],
-            "memory_saved": bool(conversation["memory_saved"]),
             "user_id": conversation["user_id"],
             "messages": result_messages
         }
@@ -285,6 +284,25 @@ def get_conversations(DATABASE_PATH, user_id=DEFAULT_USER_ID):
     conversations = [dict(row) for row in cursor.fetchall()]
     connection.close()
     return conversations
+
+# Access to tables related to system memory
+def get_conversation_memory(DATABASE_PATH, conversation_id):
+    connection = get_connection(DATABASE_PATH)
+
+    try:
+        rows = connection.execute("""
+            SELECT key, content
+            FROM conversation_memory
+            WHERE conversation_id = ?
+        """, (conversation_id,)).fetchall()
+
+        return {
+            row["key"]: row["content"]
+            for row in rows
+        }
+
+    finally:
+        connection.close()
 
 def get_student_profile(DATABASE_PATH, user_id=DEFAULT_USER_ID):
     connection = get_connection(DATABASE_PATH)
@@ -368,8 +386,14 @@ def save_student_profile(DATABASE_PATH, user_id=DEFAULT_USER_ID, **profile):
                 degree = COALESCE(excluded.degree, degree),
                 university_name = COALESCE(excluded.university_name, university_name),
                 entry_year = COALESCE(excluded.entry_year, entry_year),
-                interests = excluded.interests,
-                skills = excluded.skills,
+                interests = CASE
+                    WHEN ? THEN excluded.interests
+                    ELSE interests
+                END,
+                skills = CASE
+                    WHEN ? THEN excluded.skills
+                    ELSE skills
+                END,
                 goal = COALESCE(excluded.goal, goal),
                 updated_at = CURRENT_TIMESTAMP
         """, (
@@ -449,6 +473,79 @@ def add_student_grade(DATABASE_PATH, user_id=DEFAULT_USER_ID, **grade):
         connection.commit()
 
         return cursor.lastrowid
+
+    finally:
+        connection.close()
+
+def update_student_grade(DATABASE_PATH, grade_id, user_id=DEFAULT_USER_ID, **grade):
+    connection = get_connection(DATABASE_PATH)
+
+    allowed_fields = {
+        "course_name",
+        "course_grade",
+        "credits",
+        "semester",
+        "academic_year"
+    }
+
+    try:
+        updates = {
+            key: value
+            for key, value in grade.items()
+            if key in allowed_fields
+        }
+
+        if not updates:
+            return False
+
+        set_clause = ", ".join(
+            f"{column} = ?" for column in updates
+        )
+
+        values = list(updates.values())
+        values.extend([grade_id, user_id])
+
+        cursor = connection.execute(
+            f"""
+            UPDATE student_grades
+            SET {set_clause}
+            WHERE id = ? AND user_id = ?
+            """,
+            values
+        )
+
+        connection.commit()
+
+        return cursor.rowcount > 0
+
+    finally:
+        connection.close()
+
+def save_conversation_memory(DATABASE_PATH, conversation_id, key, content):
+    connection = get_connection(DATABASE_PATH)
+
+    try:
+        connection.execute("""
+            INSERT INTO conversation_memory (
+                conversation_id,
+                key,
+                content
+            )
+            VALUES (?, ?, ?)
+
+            ON CONFLICT(conversation_id, key)
+            DO UPDATE SET
+                content = excluded.content,
+                updated_at = CURRENT_TIMESTAMP
+        """, (
+            conversation_id,
+            key,
+            content
+        ))
+
+        connection.commit()
+
+        return True
 
     finally:
         connection.close()
