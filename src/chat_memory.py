@@ -17,7 +17,7 @@ def store_messages(DATABASE_PATH, conversation_id):
         # Get conversation information
         conversation = get_conversation(DATABASE_PATH,conversation_id)
 
-        if conversation is None or not conversation["memory_saved"]:
+        if conversation is None:
             return
 
         messages = conversation["messages"]

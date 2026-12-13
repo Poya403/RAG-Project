@@ -5,12 +5,10 @@ from ..chat_memory import get_student_memory
 
 def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id):
     # Retrieve student memory
-    # student_memory = get_student_memory(
-    #     db_chat_dir,
-    #     conversation_id
-    # )
-
-    student_memory = {}
+    student_memory = get_student_memory(
+        db_chat_dir,
+        conversation_id
+    )
 
     answer_generator = answer_question(
         question=question,
@@ -32,10 +30,7 @@ def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id):
             retrieved_sources = event["sources"]
 
         # Convert event to JSON
-        json_data = json.dumps(
-            event,
-            ensure_ascii=False
-        )
+        json_data = json.dumps(event, ensure_ascii=False)
 
         yield json_data + "\n"
 

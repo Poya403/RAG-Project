@@ -196,8 +196,8 @@ def extract_student_info(messages):
         "format": "json",
         "keep_alive": "10m",
         "options": {
-            "temperature": 0,
-            "num_predict": 600,
+            "temperature": 0.3,
+            "num_predict": 512,
             "num_ctx": 4096
         }
     }
