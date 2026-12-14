@@ -5,7 +5,7 @@ import re
 from src.evaluation.similarity import add_semantic_similarity
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-REFERENCE_ANSWERS_PATH = BASE_DIR / "src" / "evaluation" / "reference_answers.json"
+REFERENCE_ANSWERS_PATH = BASE_DIR / "data" / "evaluation" / "reference_answers.json"
 DATABASE_PATH = BASE_DIR / "data" / "chat_history.db"
 
 def load_reference_answers():

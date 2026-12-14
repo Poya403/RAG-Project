@@ -1,10 +1,11 @@
 import json
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[2]
+EVALUATION_DIR = BASE_DIR / "data" / "evaluation"
 
-SCORES_FILE = BASE_DIR / "automatic_scores.json"
-REPORT_FILE = BASE_DIR / "metrics_report.json"
+SCORES_FILE = EVALUATION_DIR / "automatic_scores.json"
+REPORT_FILE = EVALUATION_DIR / "metrics_report.json"
 
 CRITERIA = {
     "accuracy": "صحت پاسخ",

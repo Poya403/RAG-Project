@@ -6,10 +6,11 @@ import requests
 BASE_URL = "http://127.0.0.1:5000"
 ASK_URL = f"{BASE_URL}/ask"
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
+EVALUATION_DIR = BASE_DIR / "data" / "evaluation"
 
-REFERENCE_FILE = BASE_DIR / "evaluation" / "reference_answers.json"
-RESULT_FILE = BASE_DIR / "evaluation" / "evaluation_results.json"
+REFERENCE_FILE = EVALUATION_DIR / "reference_answers.json"
+RESULT_FILE = EVALUATION_DIR / "evaluation_results.json"
 
 CONVERSATION_ID = 56
 
