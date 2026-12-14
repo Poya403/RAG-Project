@@ -169,7 +169,3 @@ def generate_answer(question, context, student_memory=None, question_type="REGUL
         print(error.read().decode("utf-8"))
 
         raise
-    finally:
-      print("------------------------------------------------")
-      print("This prompt was sent to the chatbot: \n" + prompt)
-      print("------------------------------------------------")
