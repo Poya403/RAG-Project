@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-from src.rag_pipeline import answer_question
+from src.rag.rag_pipeline import answer_question
 
 # Define project paths
 BASE_DIR = Path(__file__).resolve().parent.parent

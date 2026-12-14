@@ -1,7 +1,7 @@
 import json
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
-from .utils.variables import model
+from ..utils.variables import model
 
 def extract_student_info(messages):
     # Extract only user messages

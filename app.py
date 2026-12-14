@@ -4,12 +4,12 @@ import time
 
 from flask import Flask, render_template, request, jsonify, Response
 from src.chat_database import *
-from src.chat_memory import *
+from src.memory.chat_memory import *
 from src.web.response_utils import generate_answer
-from src.chat_memory import *
+from src.memory.chat_memory import *
 from src.evaluation.automatic_evaluator import run_evaluation
 from src.evaluation.calculate_metrics import calculate_metrics
-from src.initialize_detector import question_detector
+from src.question_type_detection.initialize_detector import question_detector
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_DIR = BASE_DIR / "data" / "chat_history.db"

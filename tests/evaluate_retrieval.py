@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 
-from src.retrieval import retrieve
+from src.rag.retrieval import retrieve
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))

@@ -1,6 +1,6 @@
-from src.retrieval import retrieve
+from src.rag.retrieval import retrieve
 from src.generation import generate_answer
-from src.reranker import rerank
+from src.rag.reranker import rerank
 
 def answer_question(question, db_dir, top_k=5, rerank_top_k=2, student_memory=None, question_type="REGULATION"):
     student_memory = student_memory or {}

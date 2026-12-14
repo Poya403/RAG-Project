@@ -1,10 +1,10 @@
 from pathlib import Path
-import extract_full_text
-import save_text
-import chunk_text
-import save_chunks
-import create_embeddings
-import create_vector_db
+import src.rag.extract_full_text as extract_full_text
+import src.rag.save_text as save_text
+import src.rag.chunk_text as chunk_text
+import src.rag.save_chunks as save_chunks
+import src.rag.create_embeddings as create_embeddings
+import src.rag.create_vector_db as create_vector_db
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
