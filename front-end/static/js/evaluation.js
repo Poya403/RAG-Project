@@ -143,7 +143,11 @@ function displayQuestionResult(data) {
 
     showQuestionStatus(
         data.id,
-        data.review_status === "evaluated" ? "ارزیابی شد" : "خطا"
+        data.review_status === "evaluated"
+            ? "ارزیابی شد"
+            : data.review_status === "skipped"
+                ? "رد شد"
+                : "خطا"
     );
 }
 

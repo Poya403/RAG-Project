@@ -2,32 +2,32 @@
     "criteria": {
         "accuracy": {
             "title": "صحت پاسخ",
-            "total_score": 32,
-            "evaluated_count": 7,
-            "percentage": 91.43
+            "total_score": 46,
+            "evaluated_count": 10,
+            "percentage": 92.0
         },
         "relevance": {
             "title": "ارتباط پاسخ با سؤال",
-            "total_score": 35,
-            "evaluated_count": 7,
+            "total_score": 50,
+            "evaluated_count": 10,
             "percentage": 100.0
         },
         "completeness": {
             "title": "کامل بودن پاسخ",
-            "total_score": 28,
-            "evaluated_count": 7,
-            "percentage": 80.0
+            "total_score": 42,
+            "evaluated_count": 10,
+            "percentage": 84.0
         },
         "document_fidelity": {
             "title": "وفاداری به مستندات",
-            "total_score": 32,
-            "evaluated_count": 7,
-            "percentage": 91.43
+            "total_score": 46,
+            "evaluated_count": 10,
+            "percentage": 92.0
         },
         "hallucination": {
             "title": "مقابله با توهم",
-            "total_score": 35,
-            "evaluated_count": 7,
+            "total_score": 50,
+            "evaluated_count": 10,
             "percentage": 100.0
         },
         "out_of_scope": {
@@ -56,13 +56,13 @@
         },
         "readability": {
             "title": "کیفیت نگارش و خوانایی",
-            "total_score": 35,
-            "evaluated_count": 7,
+            "total_score": 50,
+            "evaluated_count": 10,
             "percentage": 100.0
         }
     },
     "evaluated_criteria_count": 6,
     "overall_valid": false,
     "overall_score": null,
-    "partial_average": 93.81
+    "partial_average": 94.67
 }

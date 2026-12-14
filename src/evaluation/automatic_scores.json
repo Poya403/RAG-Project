@@ -411,5 +411,182 @@
             }
         },
         "error": null
+    },
+    {
+        "id": 27,
+        "question": "اگر دانشجو در شهرستان شاهرود مشغول کارآموزی باشد، چه محدودیتی برای مجموع واحدهای انتخابی او در طول ترم وجود دارد؟",
+        "actual_answer": "",
+        "review_status": "evaluated",
+        "criteria": {
+            "accuracy": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ دقیقاً با پاسخ مورد انتظار مطابقت دارد و تمام محدودیت‌ها را به درستی بیان می‌کند."
+            },
+            "relevance": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور کامل به سؤال مطرح شده پاسخ می‌دهد."
+            },
+            "completeness": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ تمام نکات کلیدی ارائه شده در سوال را پوشش می‌دهد."
+            },
+            "document_fidelity": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور کامل با پاسخ مورد انتظار و نکات کلیدی هم‌خوانی دارد."
+            },
+            "hallucination": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ هیچ اطلاعات نادرست یا ساختگی ارائه نمی‌دهد."
+            },
+            "out_of_scope": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "multi_part": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "memory": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "missing_info": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "readability": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور واضح و قابل فهم نوشته شده است."
+            }
+        },
+        "error": null
+    },
+    {
+        "id": 13,
+        "question": "در چه شرایطی دانشجو می‌تواند در نیمسال آخر تا ۲۴ واحد درسی انتخاب کند؟",
+        "actual_answer": "در نیمسال تحصیلی آخر که دانشجو صرفاً 24 واحد درسی باقیمانده داشته باشد و میانگین کل نمرات دانشجو کمتر از 10 نباشد، می‌تواند 24 واحد درسی را اخذ نماید. این موضوع با تایید گروه آموزشی مشروط است.",
+        "review_status": "evaluated",
+        "criteria": {
+            "accuracy": {
+                "applicable": true,
+                "score": 4,
+                "note": "پاسخ تقریباً دقیق است، اما اشاره به تایید گروه آموزشی مشروط، در پاسخ مورد انتظار وجود ندارد. این جزئیات را می‌توان حذف کرد."
+            },
+            "relevance": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور کامل به سؤال پاسخ می‌دهد و شرایط لازم برای انتخاب واحد را شرح می‌دهد."
+            },
+            "completeness": {
+                "applicable": true,
+                "score": 4,
+                "note": "پاسخ نکات کلیدی را پوشش می‌دهد، اما تاکید بر میانگین کل کمتر از 10 را به اندازه کافی برجسته نمی‌کند."
+            },
+            "document_fidelity": {
+                "applicable": true,
+                "score": 4,
+                "note": "پاسخ به طور کلی با پاسخ مورد انتظار هم‌خوانی دارد، اما برخی از جزئیات (مانند تایید گروه آموزشی) متفاوت است."
+            },
+            "hallucination": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ هیچ اطلاعات نادرست یا ساختگی ارائه نمی‌دهد."
+            },
+            "out_of_scope": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "multi_part": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "memory": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "missing_info": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "readability": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور واضح و قابل فهم نوشته شده است."
+            }
+        },
+        "error": null
+    },
+    {
+        "id": 28,
+        "question": "اگر دانشجو بخواهد در یک نیمسال هم درس کارآموزی و هم سایر دروس را انتخاب کند، چه شرایطی باید رعایت شود؟",
+        "actual_answer": "",
+        "review_status": "evaluated",
+        "criteria": {
+            "accuracy": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ دقیقاً با اطلاعات ارائه شده در پاسخ مورد انتظار مطابقت دارد و تمام شرایط و محدودیت‌ها را به درستی بیان می‌کند."
+            },
+            "relevance": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ مستقیماً به سؤال مطرح شده پاسخ می‌دهد و به طور کامل شرایط اخذ کارآموزی را شرح می‌دهد."
+            },
+            "completeness": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ تمام نکات کلیدی را پوشش می‌دهد، از جمله موافقت دانشکده، سقف واحدها در شاهرود و استان سمنان، و همچنین شرایط خاص برای ترم آخر."
+            },
+            "document_fidelity": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور کامل با پاسخ مورد انتظار و نکات کلیدی هم‌خوانی دارد و هیچ اطلاعات اضافی یا نادرستی ارائه نمی‌کند."
+            },
+            "hallucination": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ هیچ اطلاعات ساختگی یا نادرستی ندارد."
+            },
+            "out_of_scope": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "multi_part": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "memory": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "missing_info": {
+                "applicable": false,
+                "score": null,
+                "note": "نامرتبط"
+            },
+            "readability": {
+                "applicable": true,
+                "score": 5,
+                "note": "پاسخ به طور واضح و قابل فهم نوشته شده است و ساختار مناسبی دارد."
+            }
+        },
+        "error": null
     }
 ]

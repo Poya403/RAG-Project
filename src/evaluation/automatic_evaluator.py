@@ -164,7 +164,6 @@ def evaluate_answer(reference_item, actual_answer):
         score = data.get("score")
 
         if data["applicable"]:
-
             if not isinstance(score, int) or isinstance(score, bool):
                 raise ValueError(f"نمره معیار {criterion} معتبر نیست.")
 
@@ -172,15 +171,12 @@ def evaluate_answer(reference_item, actual_answer):
                 raise ValueError(f"نمره معیار {criterion} خارج از محدوده است.")
 
         elif score is not None:
-            raise ValueError(
-                f"نمره معیار غیرقابل ارزیابی {criterion} باید null باشد."
-            )
+            raise ValueError(f"نمره معیار غیرقابل ارزیابی {criterion} باید null باشد.")
 
     return result
 
 
 def save_result(new_result):
-
     if OUTPUT_FILE.exists():
         with open(OUTPUT_FILE, "r", encoding="utf-8") as file:
             results = json.load(file)
@@ -199,7 +195,6 @@ def save_result(new_result):
 
 
 def run_evaluation(question_id):
-
     with open(RESULTS_FILE, "r", encoding="utf-8") as file:
         questions = json.load(file)
 
@@ -207,28 +202,32 @@ def run_evaluation(question_id):
         references = json.load(file)
 
     actual_item = next(
-        (
-            question for question in questions
-            if question["id"] == question_id
-        ),
-        None
+        (question for question in questions if question["id"] == question_id), None
     )
 
     if actual_item is None:
         raise ValueError("سؤال در فایل نتایج چت‌بات پیدا نشد.")
 
-    # پیدا کردن پاسخ مرجع
     reference_item = next(
-        (
-            question for question in references
-            if question["id"] == question_id
-        ),
-        None
+        (question for question in references if question["id"] == question_id), None
     )
 
     if reference_item is None:
         raise ValueError("پاسخ مرجع سؤال موردنظر پیدا نشد.")
+    
+    actual_answer = actual_item.get("actual_answer", "")
 
+    if not actual_answer or not actual_answer.strip():
+        print(f"سؤال {question_id} به دلیل خالی بودن پاسخ رد شد.")
+        return {
+            "id": question_id,
+            "question": reference_item["question"],
+            "actual_answer": "",
+            "review_status": "skipped",
+            "criteria": {},
+            "error": "پاسخ چت‌بات خالی است."
+        }
+    
     result = {
         "id": question_id,
         "question": reference_item["question"],
