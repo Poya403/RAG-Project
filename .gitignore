@@ -30,4 +30,6 @@ data/chat_history_copy.db
 m.py
 
 # evaluation data
-data/evaluation
+automatic_scores.json
+evaluation_results.json
+metrics_report.json
