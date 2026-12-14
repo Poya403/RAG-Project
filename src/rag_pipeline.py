@@ -2,34 +2,36 @@ from src.retrieval import retrieve
 from src.generation import generate_answer
 from src.reranker import rerank
 
-def answer_question(question, db_dir, top_k=5, rerank_top_k=2, student_memory=None):
+def answer_question(question, db_dir, top_k=5, rerank_top_k=2, student_memory=None, question_type="REGULATION"):
     student_memory = student_memory or {}
-
-    # Retrieve relevant chunks
-    retrieved_chunks = retrieve(
-        question=question,
-        db_dir=db_dir,
-        top_k=top_k
-    )
-
     sources = []
+    context = ""
 
-    # Rerank retrieved chunks if available
-    if retrieved_chunks:
-        retrieved_chunks = rerank(
+    # Retrieve regulations only for regulation and hybrid questions
+    if question_type in ("REGULATION", "HYBRID"):
+        # Retrieve relevant chunks
+        retrieved_chunks = retrieve(
             question=question,
-            retrieved_chunks=retrieved_chunks,
-            top_k=rerank_top_k
+            db_dir=db_dir,
+            top_k=top_k
         )
 
-        sources = [chunk["text"] for chunk in retrieved_chunks]
+        # Rerank retrieved chunks if available
+        if retrieved_chunks:
+            retrieved_chunks = rerank(
+                question=question,
+                retrieved_chunks=retrieved_chunks,
+                top_k=rerank_top_k
+            )
 
-    # Send retrieved sources
-    yield { "type": "sources", "sources": sources }
+            sources = [chunk["text"] for chunk in retrieved_chunks]
 
-    # Combine retrieved texts into one context
-    context = "\n\n".join(sources)
+        # Combine retrieved texts into one context
+        context = "\n\n".join(sources)
+        
+        # Send retrieved sources
+        yield { "type": "sources", "sources": sources }
 
     # Generate the final answer using regulation and student memory
-    for token in generate_answer(question, context, student_memory):
+    for token in generate_answer(question, context, student_memory, question_type):
         yield { "type": "token", "content": token }

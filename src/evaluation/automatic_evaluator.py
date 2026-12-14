@@ -1,6 +1,7 @@
 import json
 import requests
 from pathlib import Path
+from ..utils.variables import model
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 EVALUATION_DIR = BASE_DIR / "src" / "evaluation"
@@ -113,7 +114,7 @@ def evaluate_answer(reference_item, actual_answer):
     response = requests.post(
         "http://localhost:11434/api/chat",
         json={
-            "model": "gemma3:4b",
+            "model": model,
             "messages": [
                 {
                     "role": "system",

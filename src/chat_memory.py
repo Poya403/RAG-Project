@@ -10,10 +10,13 @@ from .chat_database import (
 from .memory_extractor import extract_student_info
 
 
-def store_messages(DATABASE_PATH, conversation_id):
+def store_messages(DATABASE_PATH, conversation_id, question_type="REGULATION"):
     connection = None
-
+    
     try:
+        if question_type == "REGULATION":
+            return
+        
         # Get conversation information
         conversation = get_conversation(DATABASE_PATH,conversation_id)
 
@@ -22,8 +25,13 @@ def store_messages(DATABASE_PATH, conversation_id):
 
         messages = conversation["messages"]
 
+        # Extract only information from the student's message and store it in memory.
+        user_messages = [message for message in messages if message.get("role") == "user"]
+
+        if not user_messages:
+            return
         # Extract student information
-        summary_information = extract_student_info(messages)
+        summary_information = extract_student_info(user_messages)
 
         if not isinstance(summary_information, dict):
             return

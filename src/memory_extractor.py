@@ -1,7 +1,7 @@
 import json
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
-
+from .utils.variables import model
 
 def extract_student_info(messages):
     # Extract only user messages
@@ -190,7 +190,7 @@ def extract_student_info(messages):
     """
 
     data = {
-        "model": "gemma3:4b",
+        "model": model,
         "prompt": prompt,
         "stream": False,
         "format": "json",
