@@ -1,5 +1,5 @@
-from src.retrieval import retrieve
-from src.reranker import rerank
+from src.rag.retrieval import retrieve
+from src.rag.reranker import rerank
 
 from pathlib import Path
 

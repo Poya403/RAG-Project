@@ -1,7 +1,7 @@
 import json
-from src.rag_pipeline import answer_question
+from src.rag.rag_pipeline import answer_question
 from src.chat_database import save_message
-from ..chat_memory import get_student_memory
+from ..memory.chat_memory import get_student_memory
 
 def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id, question_type="REGULATION"):
     # Retrieve student memory

@@ -1,6 +1,6 @@
 import json
 
-from .chat_database import (
+from ..chat_database import (
     get_connection,
     get_conversation,
     save_student_profile,
@@ -8,7 +8,6 @@ from .chat_database import (
     add_student_grade
 )
 from .memory_extractor import extract_student_info
-
 
 def store_messages(DATABASE_PATH, conversation_id, question_type="REGULATION"):
     connection = None

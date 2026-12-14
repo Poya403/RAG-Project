@@ -1,5 +1,5 @@
 from pathlib import Path
-from src.retrieval import retrieve
+from src.rag.retrieval import retrieve
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
