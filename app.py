@@ -1,5 +1,7 @@
 from pathlib import Path
 import json
+import time
+
 from flask import Flask, render_template, request, jsonify, Response
 from src.chat_database import *
 from src.chat_memory import *
@@ -7,6 +9,7 @@ from src.web.response_utils import generate_answer
 from src.chat_memory import *
 from src.evaluation.automatic_evaluator import run_evaluation
 from src.evaluation.calculate_metrics import calculate_metrics
+from src.initialize_detector import question_detector
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_DIR = BASE_DIR / "data" / "chat_history.db"
@@ -47,26 +50,35 @@ def ask():
             return jsonify({"error": "Conversation ID is required"}), 400
     
         # Save user question
+        step_start = time.perf_counter()
         save_message(
             DATABASE_PATH=DB_DIR,
             conversation_id=conversation_id,
             role="user",
             content=question
         )
+        print(f"[Time] Save user message in the database : {time.perf_counter()-step_start:.3f}s")
 
+        question_type= question_detector.detect(question)
         # Extract and store student information in chatbot memory
+        step_start = time.perf_counter()
         store_messages(
             DATABASE_PATH=DB_DIR,
-            conversation_id=conversation_id
+            conversation_id=conversation_id,
+            question_type=question_type
         )
+        print(f"[Time] Extract and store student information in chatbot memory : {time.perf_counter()-step_start:.3f}s")
 
+        step_start = time.perf_counter()
         response_stream = generate_answer(
             question=question,
             db_vector_dir=DB_VC_DIR,
             db_chat_dir=DB_DIR,
-            conversation_id=conversation_id
+            conversation_id=conversation_id,
+            question_type=question_type
         )
-
+        print(f"[Time] generate answer : {time.perf_counter()-step_start:.3f}s")
+        
         return Response(
             response_stream,
             content_type="application/x-ndjson; charset=utf-8"
