@@ -10,11 +10,14 @@ const totalScore = document.getElementById("total-score");
 
 const progress = document.getElementById("evaluation-progress");
 const evaluateButton = document.getElementById("evaluate-question-btn");
+const refreshAnswerBtn = document.getElementById("refresh-answer-btn");
 
 // GLOBAL VARIABLES
 let selectedQuestionId = null;
 let isEvaluating = false;
 let evaluationResults = {};
+// refresh answer chatbot action
+let processing = false;
 
 function selectQuestion(event) {
     const item = event.currentTarget;
@@ -154,7 +157,7 @@ function displayQuestionResult(data) {
 function updateEvaluateButton() {
     if (!evaluateButton) return;
 
-    if (!selectedQuestionId) {
+    if (!selectedQuestionId || processing) {
         evaluateButton.disabled = true;
         evaluateButton.textContent = "ارزیابی این سؤال";
         return;
@@ -189,10 +192,10 @@ async function loadEvaluationResults() {
 }
 
 async function evaluateQuestion(questionId) {
-    if (isEvaluating) return;
+    if (isEvaluating || processing) return;
 
     isEvaluating = true;
-
+    updateRefreshButton();
     const button = document.querySelector(`.question-item[data-id="${questionId}"]`);
 
     if (button)  button.disabled = true;
@@ -241,6 +244,7 @@ async function evaluateQuestion(questionId) {
         isEvaluating = false;
         if (button) button.disabled = false;
         updateEvaluateButton();
+        updateRefreshButton();
     }
 }
 
@@ -273,6 +277,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     questionItems.forEach(item => item.addEventListener("click", selectQuestion));
 
+    if (refreshAnswerBtn) {
+        refreshAnswerBtn.addEventListener("click", async () => {
+            if (!selectedQuestionId) {
+                alert("ابتدا یک سؤال را انتخاب کنید.");
+                return;
+            }
+
+            if (processing) return;
+            try {
+                await refreshAnswer(selectedQuestionId);
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+    }
+    updateRefreshButton();
+    updateEvaluateButton();
+
     if (evaluateButton) {
         evaluateButton.addEventListener("click", async () => {
             if (!selectedQuestionId) {
@@ -302,34 +324,30 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
-// refresh answer chatbot action
-let processing = false;
-const refreshAnswerBtn = document.getElementById("refresh-answer-btn");
 
 function updateRefreshButton() {
     refreshAnswerBtn.disabled = questionContent.textContent.trim() === "" || processing || isEvaluating;
 }
 
-async function refreshAnswer(){
+async function refreshAnswer(questionId){
     const question = questionContent.textContent.trim();
-    const evaluationId = selectedQuestionId;
 
     // Check empty question
-    if (!question || !evaluationId || processing || isEvaluating) return;
+    if (!question || processing || isEvaluating) return;
     processing = true;
     updateRefreshButton();
+    updateEvaluateButton();
+
+    const isSameSelected = () => String(selectedQuestionId) === String(questionId);
+    if (isSameSelected()) chatbotAnswer.textContent = "";
 
     try {
-        chatbotAnswer.textContent = "";
-        // Send question to Flask
         const response = await fetch("/refresh_answer", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: {"Content-Type": "application/json"},
             body: JSON.stringify({
                 question: question,
-                id: evaluationId,
+                id: questionId,
             })
         });
 
@@ -344,6 +362,7 @@ async function refreshAnswer(){
         const decoder = new TextDecoder("utf-8");
 
         let buffer = "";
+        let fullAnswer = "";
 
         function processLine(line) {
             if (!line.trim()) return;
@@ -351,8 +370,9 @@ async function refreshAnswer(){
             const event = JSON.parse(line);
 
             if (event.type === "token") {
+                fullAnswer += event.content;
                 // Display tokens only if the same question is selected
-                if (String(selectedQuestionId) === String(evaluationId)) {
+                if (isSameSelected) {
                     chatbotAnswer.textContent += event.content;
                 }
             }
@@ -372,11 +392,22 @@ async function refreshAnswer(){
         }
 
         buffer += decoder.decode();
-
         if (buffer.trim()) processLine(buffer);
+
+        const item = document.querySelector(`.question-item[data-id="${questionId}"]`);
+        if (item) item.dataset.actual = fullAnswer;
+
+        if (evaluationResults[String(questionId)]) {
+            delete evaluationResults[String(questionId)];
+            if (isSameSelected()) {
+                resetMetricCards();
+                const statusEl = document.getElementById(`question-status-${questionId}`);
+                if (statusEl) statusEl.textContent = "";
+            }
+        }
     } catch (error) {
         // Show error only if the same question is still selected
-        if (String(selectedQuestionId) === String(evaluationId)) {
+        if (isSameSelected) {
             chatbotAnswer.textContent = "خطا: " + error.message;
         }
         console.error(error);
@@ -384,7 +415,6 @@ async function refreshAnswer(){
     } finally {
         processing = false;
         updateRefreshButton();
+        updateEvaluateButton();
     }
 }
-refreshAnswerBtn.addEventListener("click", refreshAnswer);
-updateRefreshButton();
