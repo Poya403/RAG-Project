@@ -12,11 +12,12 @@ from src.evaluation.calculate_metrics import calculate_metrics
 from src.question_type_detection.initialize_detector import question_detector
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_DIR = BASE_DIR / "data" / "chat_history.db"
-DB_VC_DIR = BASE_DIR / "data" / "vector_db"
-RESULTS_FILE = BASE_DIR / "data" / "evaluation" / "evaluation_results.json"
-SCORES_FILE = BASE_DIR / "src" / "evaluation" / "automatic_scores.json"
-
+DATA_DIR = BASE_DIR / "data"
+DB_DIR = DATA_DIR / "chat_history.db"
+DB_VC_DIR = DATA_DIR / "vector_db"
+RESULTS_FILE = DATA_DIR / "evaluation" / "evaluation_results.json"
+SCORES_FILE = DATA_DIR / "evaluation" / "automatic_scores.json"
+REPORT_FILE = DATA_DIR / "evaluation" / "metrics_report.json"
 # Initialize chat history database
 initialize_database(DB_DIR)
 
@@ -195,9 +196,7 @@ def get_evaluation_metrics():
     try:
         calculate_metrics()
 
-        report_file = (BASE_DIR / "src" / "evaluation" / "metrics_report.json")
-
-        with open(report_file, "r", encoding="utf-8") as file:
+        with open(REPORT_FILE, "r", encoding="utf-8") as file:
             report = json.load(file)
 
         return jsonify({"success": True,  "data": report})

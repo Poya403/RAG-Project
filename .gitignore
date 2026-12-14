@@ -29,4 +29,5 @@ data/chat_history_copy.db
 # migrate database files
 m.py
 
-models/
+# evaluation data
+data/evaluation

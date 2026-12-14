@@ -4,7 +4,7 @@ from pathlib import Path
 from ..utils.variables import model
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-EVALUATION_DIR = BASE_DIR / "src" / "evaluation"
+EVALUATION_DIR = BASE_DIR / "data" / "evaluation"
 
 RESULTS_FILE = EVALUATION_DIR / "evaluation_results.json"
 REFERENCE_FILE = EVALUATION_DIR / "reference_answers.json"
