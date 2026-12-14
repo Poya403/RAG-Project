@@ -17,8 +17,8 @@ def main():
 
     try:
         # Check if embeddings already exist
-        if output_embeddings.exists():
-            print("Embeddings already exist. Skipping processing.")
+        if vector_db_dir.exists():
+            print("Data base vector already exist. Skipping processing.")
             return
 
         text = extract_full_text.extract_full_text(input_file)
