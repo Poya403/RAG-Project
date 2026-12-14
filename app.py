@@ -10,6 +10,7 @@ from src.memory.chat_memory import *
 from src.evaluation.automatic_evaluator import run_evaluation
 from src.evaluation.calculate_metrics import calculate_metrics
 from src.question_type_detection.initialize_detector import question_detector
+from src.web.generate_evaluation_answer import generate_evaluation_answer
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -18,6 +19,7 @@ DB_VC_DIR = DATA_DIR / "vector_db"
 RESULTS_FILE = DATA_DIR / "evaluation" / "evaluation_results.json"
 SCORES_FILE = DATA_DIR / "evaluation" / "automatic_scores.json"
 REPORT_FILE = DATA_DIR / "evaluation" / "metrics_report.json"
+
 # Initialize chat history database
 initialize_database(DB_DIR)
 
@@ -79,6 +81,41 @@ def ask():
             question_type=question_type
         )
         print(f"[Time] generate answer : {time.perf_counter()-step_start:.3f}s")
+        
+        return Response(
+            response_stream,
+            content_type="application/x-ndjson; charset=utf-8"
+        )
+
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+
+@app.route("/refresh_answer", methods=["POST"])
+def refresh_answer():
+    try:
+        data = request.get_json(silent=True) or {}
+        question = data.get("question", "").strip()
+        evaluation_id = data.get("id")
+
+        # Validate Question
+        if not question:
+            return jsonify({"error": "Please enter a question."}), 400
+        
+        if len(question) > 2000:
+            return jsonify({"error": "Question must not exceed 2000 characters."}), 400
+
+        # Validate Evaluation ID
+        try:
+            evaluation_id = int(evaluation_id)
+        except (TypeError, ValueError):
+            return jsonify({"error": "Invalid evaluation ID."}), 400
+        
+        response_stream = generate_evaluation_answer(
+            question=question,
+            db_vector_dir=DB_VC_DIR,
+            evaluation_id=evaluation_id,
+            results_path=RESULTS_FILE
+        )
         
         return Response(
             response_stream,

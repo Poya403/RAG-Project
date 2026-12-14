@@ -368,6 +368,34 @@ body {
     cursor: not-allowed;
 }
 
+#refresh-answer-btn {
+    margin: 10px 10px;
+    padding: 12px;
+    background: #f28a2e;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#refresh-answer-btn i {
+    margin-left: 10px;
+    font-size: 15px;
+}
+
+#refresh-answer-btn:hover {
+    background: #ffd093;
+}
+
+#refresh-answer-btn:disabled {
+    background: #ffdede;
+    cursor: not-allowed;
+}
+
 #evaluation-progress {
     margin-bottom: 15px;
     color: #64748b;

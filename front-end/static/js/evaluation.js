@@ -301,3 +301,90 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 });
+
+// refresh answer chatbot action
+let processing = false;
+const refreshAnswerBtn = document.getElementById("refresh-answer-btn");
+
+function updateRefreshButton() {
+    refreshAnswerBtn.disabled = questionContent.textContent.trim() === "" || processing || isEvaluating;
+}
+
+async function refreshAnswer(){
+    const question = questionContent.textContent.trim();
+    const evaluationId = selectedQuestionId;
+
+    // Check empty question
+    if (!question || !evaluationId || processing || isEvaluating) return;
+    processing = true;
+    updateRefreshButton();
+
+    try {
+        chatbotAnswer.textContent = "";
+        // Send question to Flask
+        const response = await fetch("/refresh_answer", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: question,
+                id: evaluationId,
+            })
+        });
+
+        // Check response status
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || "خطا در دریافت پاسخ");
+        }
+
+        // Read streaming response
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+
+        let buffer = "";
+
+        function processLine(line) {
+            if (!line.trim()) return;
+        
+            const event = JSON.parse(line);
+
+            if (event.type === "token") {
+                // Display tokens only if the same question is selected
+                if (String(selectedQuestionId) === String(evaluationId)) {
+                    chatbotAnswer.textContent += event.content;
+                }
+            }
+        }
+
+        while (true) {
+            const {value, done} = await reader.read();
+
+            if (done) break;
+
+            buffer += decoder.decode(value, {stream: true});
+
+            const lines = buffer.split("\n");
+            buffer = lines.pop();
+
+            for (const line of lines) processLine(line);
+        }
+
+        buffer += decoder.decode();
+
+        if (buffer.trim()) processLine(buffer);
+    } catch (error) {
+        // Show error only if the same question is still selected
+        if (String(selectedQuestionId) === String(evaluationId)) {
+            chatbotAnswer.textContent = "خطا: " + error.message;
+        }
+        console.error(error);
+
+    } finally {
+        processing = false;
+        updateRefreshButton();
+    }
+}
+refreshAnswerBtn.addEventListener("click", refreshAnswer);
+updateRefreshButton();
