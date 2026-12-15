@@ -2,35 +2,23 @@ import json
 
 from ..chat_database import (
     get_connection,
-    get_conversation,
     save_student_profile,
     save_academic_state,
     add_student_grade
 )
 from .memory_extractor import extract_student_info
 
-def store_messages(DATABASE_PATH, conversation_id, question_type="REGULATION"):
+def store_message(DATABASE_PATH, conversation_id, user_message, question_type="REGULATION"):
     connection = None
     
     try:
         if question_type == "REGULATION":
             return
-        
-        # Get conversation information
-        conversation = get_conversation(DATABASE_PATH,conversation_id)
 
-        if conversation is None:
-            return
-
-        messages = conversation["messages"]
-
-        # Extract only information from the student's message and store it in memory.
-        user_messages = [message for message in messages if message.get("role") == "user"]
-
-        if not user_messages:
+        if not user_message or not user_message.strip():
             return
         # Extract student information
-        summary_information = extract_student_info(user_messages)
+        summary_information = extract_student_info(user_message)
 
         if not isinstance(summary_information, dict):
             return
@@ -52,44 +40,88 @@ def store_messages(DATABASE_PATH, conversation_id, question_type="REGULATION"):
         connection.close()
         connection = None
 
+        # Retrieve existing student memory
+        old_memory = get_student_memory(DATABASE_PATH, conversation_id)
+        
         # Extract profile and academic state
-        profile = summary_information.get("profile", {})
-        academic_state = summary_information.get("academic_state", {})
-        student_grades = summary_information.get("student_grades", [])
+        new_profile = summary_information.get("profile", {})
+        new_academic_state = summary_information.get("academic_state", {})
+        new_student_grades = summary_information.get("student_grades", [])
 
         # Save student profile
-        if isinstance(profile, dict) and profile:
-            profile_data = {
-                key: value
-                for key, value in profile.items()
-                if value is not None and value != ""
+        if not isinstance(new_profile, dict):
+            new_profile = {}
+
+        if not isinstance(new_academic_state, dict):
+            new_academic_state = {}
+
+        if not isinstance(new_student_grades, list):
+            new_student_grades = []
+
+        old_profile = old_memory.get("profile", {})
+
+        profile_fields = {
+            "first_name",
+            "last_name",
+            "major",
+            "degree",
+            "university_name",
+            "entry_year",
+            "interests",
+            "skills",
+            "goal"
+        }
+
+        profile_data = {}
+
+        for key in profile_fields:
+            old_value = old_profile.get(key)
+            new_value = new_profile.get(key)
+
+            if key in ("interests", "skills"):
+                profile_data[key] = merge_lists(old_value, new_value)
+            else:
+                if new_value is not None and new_value != "":
+                    profile_data[key] = new_value
+                elif old_value is not None and old_value != "":
+                    profile_data[key] = old_value
+
+        if profile_data:
+            save_student_profile(DATABASE_PATH, user_id=user_id,**profile_data)
+
+        old_academic_state = old_memory.get("academic_state", {})
+
+        academic_fields = {
+            "current_semester",
+            "overall_gpa",
+            "academic_year",
+            "academic_status"
+        }
+
+        academic_data = {}
+
+        for key in academic_fields:
+            old_value = old_academic_state.get(key)
+            new_value = new_academic_state.get(key)
+
+            if new_value is not None and new_value != "":
+                academic_data[key] = new_value
+            elif old_value is not None and old_value != "":
+                academic_data[key] = old_value
+
+        if academic_data:
+            save_academic_state(DATABASE_PATH, user_id=user_id, **academic_data)
+
+        if new_student_grades:
+            allowed_grade_fields = {
+                "course_name",
+                "course_grade",
+                "credits",
+                "semester",
+                "academic_year"
             }
 
-            # Avoid overwriting existing lists with empty lists
-            for key in ("interests", "skills"):
-                if not profile_data.get(key):
-                    profile_data.pop(key, None)
-
-            if profile_data:
-                save_student_profile(DATABASE_PATH, user_id=user_id, **profile_data)
-
-        # Save academic state
-        if isinstance(academic_state, dict) and academic_state:
-            academic_data = {
-                key: value
-                for key, value in academic_state.items()
-                if value is not None and value != ""
-            }
-
-            if academic_data:
-                save_academic_state(DATABASE_PATH, user_id=user_id, **academic_data)
-
-        # Save student grades
-        if isinstance(student_grades, list):
-            connection = get_connection(DATABASE_PATH)
-
-            for grade in student_grades:
-
+            for grade in new_student_grades:
                 if not isinstance(grade, dict):
                     continue
 
@@ -97,6 +129,15 @@ def store_messages(DATABASE_PATH, conversation_id, question_type="REGULATION"):
 
                 if not course_name:
                     continue
+
+                # Keep only valid grade fields
+                grade_data = {
+                    key: value
+                    for key, value in grade.items()
+                    if key in allowed_grade_fields
+                    and value is not None
+                    and value != ""
+                }
 
                 # Check for an existing grade
                 existing_grade = connection.execute("""
@@ -114,22 +155,13 @@ def store_messages(DATABASE_PATH, conversation_id, question_type="REGULATION"):
                 )).fetchone()
 
                 if existing_grade:
-                    # Update existing grade
-                    fields = {
+                    update_fields = {
                         key: value
-                        for key, value in grade.items()
-                        if key in {
-                            "course_name",
-                            "course_grade",
-                            "credits",
-                            "semester",
-                            "academic_year"
-                        }
-                        and value is not None
+                        for key, value in grade_data.items()
+                        if key != "course_name"
                     }
-
-                    if fields:
-                        set_clause = ", ".join(f"{key} = ?" for key in fields)
+                    if update_fields:
+                        set_clause = ", ".join(f"{key} = ?" for key in update_fields)
 
                         connection.execute(
                             f"""
@@ -138,15 +170,30 @@ def store_messages(DATABASE_PATH, conversation_id, question_type="REGULATION"):
                             WHERE id = ? AND user_id = ?
                             """,
                             (
-                                *fields.values(),
+                                *update_fields.values(),
                                 existing_grade["id"],
                                 user_id
                             )
                         )
-
                 else:
-                    # Insert new grade
-                    add_student_grade(DATABASE_PATH, user_id=user_id, **grade)
+                    connection.execute("""
+                        INSERT INTO student_grades (
+                            user_id,
+                            course_name,
+                            course_grade,
+                            credits,
+                            semester,
+                            academic_year
+                        )
+                        VALUES (?, ?, ?, ?, ?, ?)
+                    """, (
+                        user_id,
+                        grade_data["course_name"],
+                        grade_data.get("course_grade"),
+                        grade_data.get("credits"),
+                        grade_data.get("semester"),
+                        grade_data.get("academic_year")
+                    ))
 
             connection.commit()
 
@@ -159,6 +206,29 @@ def store_messages(DATABASE_PATH, conversation_id, question_type="REGULATION"):
         if connection is not None:
             connection.close()
 
+def merge_lists(old_values, new_values):
+    old_values = old_values if isinstance(old_values, list) else []
+    new_values = new_values if isinstance(new_values, list) else []
+
+    merged = list(old_values)
+
+    existing_values = {
+        str(value).strip().casefold()
+        for value in merged
+        if value is not None
+    }
+
+    for value in new_values:
+        if value is None or value == "":
+            continue
+
+        normalized_value = str(value).strip().casefold()
+
+        if normalized_value not in existing_values:
+            merged.append(value)
+            existing_values.add(normalized_value)
+
+    return merged
 
 def get_student_memory(DATABASE_PATH, conversation_id):
     connection = get_connection(DATABASE_PATH)

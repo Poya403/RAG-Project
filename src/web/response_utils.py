@@ -2,6 +2,7 @@ import json
 from src.rag.rag_pipeline import answer_question
 from src.chat_database import save_message
 from ..memory.chat_memory import get_student_memory
+from src.background_tasks import submit_memory_update
 
 def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id, question_type="REGULATION"):
     # Retrieve student memory
@@ -38,8 +39,8 @@ def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id, quest
 
         yield json_data + "\n"
 
-     # Save complete assistant answer
     if full_answer.strip():
+        # Save complete assistant answer
         save_message(
             db_chat_dir,
             conversation_id,
@@ -47,3 +48,29 @@ def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id, quest
             full_answer,
             retrieved_sources
         )
+
+    # Determine memory extraction status
+    if question_type == "REGULATION":
+        memory_status = "skipped"
+    elif full_answer.strip():
+        memory_future = submit_memory_update(
+            db_chat_dir,
+            conversation_id,
+            question,
+            question_type
+        )
+
+        if memory_future is not None:
+            memory_success = memory_future.result()
+            memory_status = "done" if memory_success else "undone"
+        else:
+            memory_status = "undone"
+    else:
+        memory_status = "undone"
+
+    # Notify frontend
+    yield json.dumps({
+        "type": "request_complete",
+        "question_type": question_type,
+        "memory_extraction": memory_status
+    }, ensure_ascii=False) + "\n"

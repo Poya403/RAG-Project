@@ -3,224 +3,125 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from ..utils.variables import model
 
-def extract_student_info(messages):
-    # Extract only user messages
-    student_messages = [
-        message["content"]
-        for message in messages
-        if message["role"] == "user"
-    ]
+def extract_student_info(user_message):
+   if not user_message or not user_message.strip():
+        return None
 
-    # Convert messages to JSON
-    student_messages_json = json.dumps(
-        student_messages,
-        ensure_ascii=False,
-        indent=2
-    )
+   prompt = """
+    تو یک استخراج‌کننده اطلاعات دانشجو هستی.
 
-    prompt = """
-    تو یک سیستم استخراج اطلاعات از مکالمات دانشجو هستی.
+    وظیفه تو استخراج اطلاعات شخصی و تحصیلی دانشجو از پیام جدید او است.
 
-    وظیفه تو استخراج اطلاعات شخصی، تحصیلی و سوابق درسی دانشجو
-    از پیام‌های او و تبدیل آن‌ها به یک ساختار JSON مشخص است.
+    فقط اطلاعاتی را استخراج کن که دانشجو صریحاً در پیام خود بیان کرده است.
+    هیچ اطلاعاتی را حدس نزن و از دانش عمومی خود استفاده نکن.
 
-    قوانین عمومی استخراج:
+    اطلاعات را در سه بخش زیر دسته‌بندی کن:
 
-    1. فقط اطلاعاتی را استخراج کن که خود دانشجو به‌صورت صریح بیان کرده است.
-    2. از حدس زدن، استنباط شخصی یا تکمیل اطلاعات ناقص خودداری کن.
-    3. اطلاعاتی که دستیار بیان کرده است، منبع معتبر محسوب نمی‌شوند؛
-       مگر اینکه دانشجو آن‌ها را تأیید کرده باشد.
-    4. اگر دانشجو اطلاعات قبلی خود را اصلاح کرد، آخرین اطلاعات
-       صریح و تأییدشده را در نظر بگیر.
-    5. اطلاعات تکراری را حذف کن.
-    6. سؤالات عمومی، درخواست‌های موقت و موضوعاتی که صرفاً درباره
-       آن‌ها سؤال شده است، نباید به‌عنوان اطلاعات شخصی ثبت شوند.
-    7. اگر دانشجو درباره موضوعی سؤال کرد، نباید آن موضوع را
-       به‌عنوان علاقه یا مهارت او ثبت کنی.
-    8. اطلاعات استخراج‌شده باید متعلق به خود دانشجو باشند.
+    1. profile:
+       - first_name
+       - last_name
+       - major
+       - degree
+       - university_name
+       - entry_year
+       - interests
+       - skills
+       - goal
 
-    -----------------------------------
-    بخش اول: اطلاعات ثابت دانشجو (profile)
-    -----------------------------------
+    2. academic_state:
+       - current_semester
+       - overall_gpa
+       - academic_year
+       - academic_status
 
-    فیلدهای این بخش:
-
-    - first_name: نام دانشجو.
-    - last_name: نام خانوادگی دانشجو.
-    - major: رشته تحصیلی دانشجو.
-    - degree: مقطع تحصیلی دانشجو.
-    - university_name: نام دانشگاه محل تحصیل دانشجو.
-    - entry_year: سال ورود دانشجو به دانشگاه.
-    - interests: موضوعات و حوزه‌هایی که دانشجو صریحاً به آن‌ها علاقه دارد.
-    - skills: مهارت‌ها و توانایی‌هایی که دانشجو صریحاً گفته در آن‌ها
-      دانش یا تجربه دارد.
-    - goal: اهداف تحصیلی یا شغلی بلندمدت دانشجو.
-
-    قوانین مهم برای interests و skills:
-
-    1. علاقه داشتن به یک موضوع به معنی داشتن مهارت در آن نیست.
-    2. بلد بودن یک موضوع به معنی علاقه داشتن به آن نیست.
-    3. اگر دانشجو بگوید «به پایتون علاقه دارم»، پایتون باید
-       در interests قرار بگیرد، نه skills.
-    4. اگر دانشجو بگوید «با یادگیری ماشین کمی آشنا هستم»،
-       یادگیری ماشین باید در skills با توضیح سطح مقدماتی ثبت شود.
-    5. اگر دانشجو صریحاً بگوید هم به موضوعی علاقه دارد و هم
-       در آن مهارت دارد، می‌توان آن را در هر دو فهرست قرار داد.
-    6. سطح مهارت را فقط در صورتی مشخص کن که دانشجو درباره آن
-       اطلاعات داده باشد.
-    7. اگر دانشجو علاقه یا مهارت جدیدی بیان کرد، اطلاعات قبلی
-       را نیز حفظ کن و موارد تکراری را حذف کن.
-    8. اگر دانشجو علاقه یا مهارتی را صریحاً اصلاح یا رد کرد،
-       آخرین اطلاعات تأییدشده را در نظر بگیر.
-
-    قوانین entry_year:
-
-    1. عبارت‌های «ورودی»، «سال ورود» و «ورودی دانشگاه»
-       به entry_year مربوط هستند.
-    2. سال ورود را با سال تحصیلی فعلی اشتباه نگیر.
-    3. اگر سال ورود مشخص نیست، null قرار بده.
-
-    -----------------------------------
-    بخش دوم: وضعیت تحصیلی (academic_state)
-    -----------------------------------
-
-    فیلدهای این بخش:
-
-    - current_semester: شماره ترم فعلی دانشجو.
-    - overall_gpa: معدل کل دانشجو.
-    - academic_year: سال تحصیلی فعلی دانشجو.
-    - academic_status: وضعیت آموزشی دانشجو.
+    3. student_grades:
+       - course_name
+       - course_grade
+       - credits
+       - semester
+       - academic_year
 
     قوانین:
 
-    1. current_semester باید عدد صحیح باشد.
-    2. overall_gpa باید مقدار عددی باشد.
-    3. academic_year باید به‌صورت متن ذخیره شود.
-    4. academic_status باید وضعیت آموزشی صریحاً بیان‌شده
-       توسط دانشجو باشد.
-    5. شماره ترم فعلی را با ترم اخذ یک درس اشتباه نگیر.
-    6. نمره یک درس را با معدل کل اشتباه نگیر.
-    7. اگر دانشجو وضعیت تحصیلی خود را اصلاح کرد،
-       آخرین اطلاعات تأییدشده را در نظر بگیر.
+    1. فقط اطلاعات موجود در پیام جدید را استخراج کن.
+    2. اطلاعاتی را که دانشجو بیان نکرده است، null قرار بده.
+    3. برای interests و skills از آرایه استفاده کن.
+    4. اگر اطلاعات جدیدی برای یک بخش وجود ندارد، آن بخش را خالی برگردان.
+    5. اگر دانشجو درباره نمره یک درس صحبت نکرده است، هیچ سابقه درسی ایجاد نکن.
+    6. بین معدل کل و نمره یک درس تفاوت قائل شو.
+    7. بین ترم تحصیلی و سال تحصیلی تفاوت قائل شو.
+    8. اگر دانشجو اطلاعات قبلی خود را اصلاح می‌کند، مقدار جدید را استخراج کن.
+    9. از اطلاعات قبلی یا پیام‌های دیگر استفاده نکن.
 
-    -----------------------------------
-    بخش سوم: سوابق درسی (student_grades)
-    -----------------------------------
-
-    این بخش شامل آرایه‌ای از سوابق درسی دانشجو است.
-
-    هر سابقه درسی باید شامل فیلدهای زیر باشد:
-
-    - course_name: نام درس.
-    - course_grade: نمره درس.
-    - credits: تعداد واحد درس.
-    - semester: شماره ترمی که درس در آن اخذ شده است.
-    - academic_year: سال تحصیلی اخذ درس.
-
-    قوانین:
-
-    1. فقط درس‌هایی را ثبت کن که دانشجو صریحاً درباره
-       سوابق تحصیلی خودش بیان کرده است.
-    2. نام درس برای ثبت سابقه درسی ضروری است.
-    3. اگر نمره درس مشخص نیست، null قرار بده.
-    4. اگر تعداد واحد مشخص نیست، null قرار بده.
-    5. اگر ترم اخذ درس مشخص نیست، null قرار بده.
-    6. اگر سال تحصیلی مشخص نیست، null قرار بده.
-    7. هیچ نمره، تعداد واحد یا اطلاعات دیگری را حدس نزن.
-    8. اگر دانشجو نمره درسی را اصلاح کرد، آخرین نمره
-       صریحاً بیان‌شده را در نظر بگیر.
-    9. درس‌های تکراری را تا حد امکان با توجه به نام درس،
-       ترم و سال تحصیلی تشخیص بده.
-    10. اگر دانشجو فقط درباره یک درس سؤال کرد، آن درس
-        نباید به‌عنوان سابقه تحصیلی او ثبت شود.
-    11. اگر دانشجو چند درس را در یک پیام معرفی کرد،
-        هر درس را به‌صورت یک شیء جداگانه ثبت کن.
-
-    -----------------------------------
-    ساختار خروجی
-    -----------------------------------
-
-    خروجی باید دقیقاً شامل ساختار زیر باشد:
+    خروجی باید دقیقاً JSON معتبر و با ساختار زیر باشد:
 
     {
-        "profile": {
-            "first_name": null,
-            "last_name": null,
-            "major": null,
-            "degree": null,
-            "university_name": null,
-            "entry_year": null,
-            "interests": [],
-            "skills": [],
-            "goal": null
-        },
-        "academic_state": {
-            "current_semester": null,
-            "overall_gpa": null,
-            "academic_year": null,
-            "academic_status": null
-        },
-        "student_grades": []
+      "profile": {
+         "first_name": null,
+         "last_name": null,
+         "major": null,
+         "degree": null,
+         "university_name": null,
+         "entry_year": null,
+         "interests": [],
+         "skills": [],
+         "goal": null
+      },
+      "academic_state": {
+         "current_semester": null,
+         "overall_gpa": null,
+         "academic_year": null,
+         "academic_status": null
+      },
+      "student_grades": []
     }
 
-    قوانین خروجی:
-
-    1. هیچ کلیدی را حذف یا اضافه نکن.
-    2. اگر اطلاعات یک فیلد مشخص نیست، مقدار null قرار بده.
-    3. اگر اطلاعات interests یا skills مشخص نیست،
-       آرایه خالی قرار بده.
-    4. اگر هیچ سابقه درسی مشخصی وجود ندارد،
-       student_grades را به‌صورت آرایه خالی برگردان.
-    5. current_semester باید عدد صحیح یا null باشد.
-    6. overall_gpa باید عدد یا null باشد.
-    7. course_grade و credits باید عدد یا null باشند.
-    8. تمام مقادیر متنی را به زبان فارسی بنویس؛
-       مگر اینکه نام یا اصطلاح اصلی به زبان دیگری باشد.
-    9. خروجی باید JSON معتبر باشد.
-    10. هیچ توضیح، مقدمه، نتیجه‌گیری یا Markdown
-        خارج از JSON تولید نکن.
-
-    -----------------------------------
-    پیام‌های دانشجو:
-    -----------------------------------
-
-    """ + student_messages_json + """
+    پیام جدید دانشجو:
+    """ + user_message + """
 
     خروجی JSON:
     """
 
-    data = {
-        "model": model,
-        "prompt": prompt,
-        "stream": False,
-        "format": "json",
-        "keep_alive": "10m",
-        "options": {
-            "temperature": 0.3,
-            "num_predict": 512,
-            "num_ctx": 4096
-        }
-    }
+   data = {
+      "model": model,
+      "prompt": prompt,
+      "stream": False,
+      "format": "json",
+      "keep_alive": "10m",
+      "options": {
+         "temperature": 0.3,
+         "num_predict": 512,
+         "num_ctx": 4096
+      }
+   }
 
-    request = Request(
-        "http://localhost:11434/api/generate",
-        data=json.dumps(data).encode("utf-8"),
-        headers={"Content-Type": "application/json"}
-    )
+   request = Request(
+      "http://localhost:11434/api/generate",
+      data=json.dumps(data, ensure_ascii=False).encode("utf-8"),
+      headers={"Content-Type": "application/json"}
+   )
 
-    try:
-        with urlopen(request) as response:
-            result = json.loads(response.read().decode("utf-8"))
+   try:
+      with urlopen(request) as response:
+         result = json.loads(response.read().decode("utf-8"))
 
-            summary_information = json.loads(result["response"])
+         extracted_text = result.get("response", "")
 
-            return summary_information
+         if not extracted_text:
+            return None
 
-    except HTTPError as error:
-        print("Ollama API Error:")
-        print(error.read().decode("utf-8"))
-        raise
+         extracted_data = json.loads(extracted_text)
 
-    except (json.JSONDecodeError, KeyError) as error:
-        print("Invalid Ollama response:", error)
-        raise
+         if not isinstance(extracted_data, dict):
+            return None
+         print("extracted_data : " + str(extracted_data))
+         return extracted_data
+
+   except HTTPError as error:
+      print("Ollama API Error:")
+      print(error.read().decode("utf-8"))
+      raise
+
+   except json.JSONDecodeError as error:
+      print("Invalid JSON returned by memory extractor:", error)
+      return None

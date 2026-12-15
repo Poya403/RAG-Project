@@ -1,9 +1,9 @@
 let isProcessing = false;
+let requestCompleted = false;
 
 // Update send button state
 function updateSendButton() {
-    sendButton.disabled =
-        questionInput.value.trim() === "" || isProcessing;
+    sendButton.disabled = questionInput.value.trim() === "" || isProcessing;
 }
 // Update button when input changes
 questionInput.addEventListener("input", updateSendButton);
@@ -52,6 +52,7 @@ function displaySources(sources) {
 // Send question to Flask
 async function askQuestion() {
     const question = questionInput.value.trim();
+    requestCompleted = false;
 
     // Check empty question
     if (!question || isProcessing) return;
@@ -128,13 +129,19 @@ async function askQuestion() {
 
             const event = JSON.parse(line);
 
-            if (event.type === "sources") {
+            if (event.type === "sources") 
                 retrievedSources = event.sources;
-            }
 
             else if (event.type === "token") {
                 answerElement.textContent += event.content;
                 scrollToBottom();
+            }
+
+            else if (event.type === "request_complete") {
+                requestCompleted = true;
+
+                console.log("Memory extraction:", event.memory_extraction);
+                console.log("Question type:", event.question_type);
             }
         }
 
@@ -160,6 +167,10 @@ async function askQuestion() {
         displaySources(retrievedSources);
         scrollToBottom();
 
+        // Check memory update event
+        if (!requestCompleted) {
+            throw new Error("رویداد پایان پردازش از سرور دریافت نشد.");
+        }
     } catch (error) {
         answerElement.textContent = "خطا: " + error.message;
         answerElement.classList.add("error-message");
