@@ -5,8 +5,17 @@ let requestCompleted = false;
 function updateSendButton() {
     sendButton.disabled = questionInput.value.trim() === "" || isProcessing;
 }
+function autoResizeInput() {
+    questionInput.style.height = "40px";
+
+    questionInput.style.height =
+        Math.min(questionInput.scrollHeight, 150) + "px";
+}
 // Update button when input changes
-questionInput.addEventListener("input", updateSendButton);
+questionInput.addEventListener("input", () => {
+    autoResizeInput();
+    updateSendButton();
+});
 
 // Auto scroll to latest message
 function scrollToBottom() {
@@ -188,9 +197,11 @@ sendButton.addEventListener("click", askQuestion);
 
 // Send question by pressing Enter
 questionInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
         askQuestion();
     }
+
 });
 
 updateSendButton();
