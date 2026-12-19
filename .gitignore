@@ -5,6 +5,7 @@
 # Python cache files
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Environment variables and secret keys
 .env
@@ -16,6 +17,9 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Node
+node_modules/
 
 # Vector DataBase
 data/vector_db/
