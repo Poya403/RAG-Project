@@ -50,6 +50,10 @@ def create_vector_db(embedding_file, db_dir):
             vectors.append(vector)
 
             metadata = item.get("metadata", {})
+
+            if not isinstance(metadata, dict):
+                raise ValueError(f"Invalid metadata at index {index}.")
+            
             metadatas.append(metadata)
 
         # Check embedding dimensions
@@ -58,6 +62,9 @@ def create_vector_db(embedding_file, db_dir):
         if len(dimensions) != 1:
             raise ValueError("Embedding dimensions are inconsistent.")
 
+        if len(ids) != len(set(ids)):
+            raise ValueError("Duplicate IDs found in embedding data.")
+        
         print("Vector Database :")
         print(f"Number of records: {len(ids)}")
         print(f"Embedding dimensions: {dimensions.pop()}")
@@ -65,11 +72,18 @@ def create_vector_db(embedding_file, db_dir):
         # Create persistent ChromaDB client
         client = chromadb.PersistentClient(path=str(db_dir))
 
-        # Create or retrieve collection
-        collection = client.get_or_create_collection(name=COLLECTION_NAME, metadata={"hnsw:space": "cosine"})
+        existing_collections = [collection.name for collection in client.list_collections()]
 
+        if COLLECTION_NAME in existing_collections:
+            client.delete_collection(name=COLLECTION_NAME)
+
+        collection = client.create_collection(
+            name=COLLECTION_NAME,
+            metadata={"hnsw:space": "cosine"}
+        )
+        
         # Store embeddings, documents and metadata
-        collection.upsert(
+        collection.add(
             ids=ids,
             embeddings=vectors,
             documents=documents,

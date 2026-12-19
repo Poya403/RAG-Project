@@ -53,26 +53,15 @@ def ask():
             return jsonify({"error": "Conversation ID is required"}), 400
     
         # Save user question
-        step_start = time.perf_counter()
         save_message(
             DATABASE_PATH=DB_DIR,
             conversation_id=conversation_id,
             role="user",
             content=question
         )
-        print(f"[Time] Save user message in the database : {time.perf_counter()-step_start:.3f}s")
 
         question_type= question_detector.detect(question)
-        # Extract and store student information in chatbot memory
-        step_start = time.perf_counter()
-        store_messages(
-            DATABASE_PATH=DB_DIR,
-            conversation_id=conversation_id,
-            question_type=question_type
-        )
-        print(f"[Time] Extract and store student information in chatbot memory : {time.perf_counter()-step_start:.3f}s")
 
-        step_start = time.perf_counter()
         response_stream = generate_answer(
             question=question,
             db_vector_dir=DB_VC_DIR,
@@ -80,7 +69,6 @@ def ask():
             conversation_id=conversation_id,
             question_type=question_type
         )
-        print(f"[Time] generate answer : {time.perf_counter()-step_start:.3f}s")
         
         return Response(
             response_stream,

@@ -1,12 +1,21 @@
 let isProcessing = false;
+let requestCompleted = false;
 
 // Update send button state
 function updateSendButton() {
-    sendButton.disabled =
-        questionInput.value.trim() === "" || isProcessing;
+    sendButton.disabled = questionInput.value.trim() === "" || isProcessing;
+}
+function autoResizeInput() {
+    questionInput.style.height = "40px";
+
+    questionInput.style.height =
+        Math.min(questionInput.scrollHeight, 150) + "px";
 }
 // Update button when input changes
-questionInput.addEventListener("input", updateSendButton);
+questionInput.addEventListener("input", () => {
+    autoResizeInput();
+    updateSendButton();
+});
 
 // Auto scroll to latest message
 function scrollToBottom() {
@@ -52,6 +61,7 @@ function displaySources(sources) {
 // Send question to Flask
 async function askQuestion() {
     const question = questionInput.value.trim();
+    requestCompleted = false;
 
     // Check empty question
     if (!question || isProcessing) return;
@@ -128,13 +138,19 @@ async function askQuestion() {
 
             const event = JSON.parse(line);
 
-            if (event.type === "sources") {
+            if (event.type === "sources") 
                 retrievedSources = event.sources;
-            }
 
             else if (event.type === "token") {
                 answerElement.textContent += event.content;
                 scrollToBottom();
+            }
+
+            else if (event.type === "request_complete") {
+                requestCompleted = true;
+
+                console.log("Memory extraction:", event.memory_extraction);
+                console.log("Question type:", event.question_type);
             }
         }
 
@@ -160,6 +176,10 @@ async function askQuestion() {
         displaySources(retrievedSources);
         scrollToBottom();
 
+        // Check memory update event
+        if (!requestCompleted) {
+            throw new Error("رویداد پایان پردازش از سرور دریافت نشد.");
+        }
     } catch (error) {
         answerElement.textContent = "خطا: " + error.message;
         answerElement.classList.add("error-message");
@@ -177,9 +197,11 @@ sendButton.addEventListener("click", askQuestion);
 
 // Send question by pressing Enter
 questionInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
         askQuestion();
     }
+
 });
 
 updateSendButton();

@@ -2,7 +2,7 @@ from src.rag.retrieval import retrieve
 from src.generation import generate_answer
 from src.rag.reranker import rerank
 
-def answer_question(question, db_dir, top_k=5, rerank_top_k=2, student_memory=None, question_type="REGULATION"):
+def answer_question(question, db_dir, top_k=10, rerank_top_k=2, student_memory=None, question_type="REGULATION"):
     student_memory = student_memory or {}
     sources = []
     context = ""
@@ -21,7 +21,8 @@ def answer_question(question, db_dir, top_k=5, rerank_top_k=2, student_memory=No
             retrieved_chunks = rerank(
                 question=question,
                 retrieved_chunks=retrieved_chunks,
-                top_k=rerank_top_k
+                top_k=rerank_top_k,
+                min_score=None
             )
 
             sources = [chunk["text"] for chunk in retrieved_chunks]

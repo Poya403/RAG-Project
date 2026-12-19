@@ -204,6 +204,8 @@ function startNewChat() {
     if (isProcessing) return;
     chatMessages.innerHTML = "";
     currentConversationId = null;
+    let conversationTitle = document.getElementById("conversation-title");
+    conversationTitle.textContent = "گفتگو جدید";
     welcomeMessage.hidden = false;
     chat.classList.remove("chat-started");
     questionInput.value = "";
@@ -250,7 +252,6 @@ conversationTitles.addEventListener("click", async function(event) {
 
             if (Number(currentConversationId) === Number(conversationId)) {
                 startNewChat();
-                updateMemoryButton(false);
             }
         }
         

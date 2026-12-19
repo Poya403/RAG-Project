@@ -7,7 +7,7 @@ reranker = CrossEncoder(
     device="cpu"
 )
 
-def rerank(question, retrieved_chunks, top_k=2):
+def rerank(question, retrieved_chunks, top_k=2, min_score=None):
     if top_k < 1:
         raise ValueError("top_k must be greater than zero.")
 
@@ -33,6 +33,13 @@ def rerank(question, retrieved_chunks, top_k=2):
         key=lambda chunk: chunk["rerank_score"],
         reverse=True
     )
+
+    # Removing chunks with scores below the threshold
+    if min_score is not None:
+        ranked_chunks = [
+            chunk for chunk in ranked_chunks
+            if chunk["rerank_score"] >= min_score
+        ]
 
     # Return the most relevant chunks
     return ranked_chunks[:top_k]
