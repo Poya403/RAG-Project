@@ -53,14 +53,12 @@ def ask():
             return jsonify({"error": "Conversation ID is required"}), 400
     
         # Save user question
-        step_start = time.perf_counter()
         save_message(
             DATABASE_PATH=DB_DIR,
             conversation_id=conversation_id,
             role="user",
             content=question
         )
-        print(f"[Time] Save user message in the database : {time.perf_counter()-step_start:.3f}s")
 
         question_type= question_detector.detect(question)
 

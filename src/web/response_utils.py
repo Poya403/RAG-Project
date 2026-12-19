@@ -14,7 +14,7 @@ def generate_answer(question, db_vector_dir, db_chat_dir, conversation_id, quest
     answer_generator = answer_question(
         question=question,
         db_dir=db_vector_dir,
-        top_k=5,
+        top_k=10,
         student_memory=student_memory,
         question_type=question_type
     )
